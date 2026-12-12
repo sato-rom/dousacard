@@ -132,6 +132,11 @@
       height: 100%;
       background: #000;
       object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    #mainVideoPlayer.mirrored {
+      transform: scaleX(-1);
     }
 
     .theater-top-bar {
@@ -140,7 +145,7 @@
       left: 0;
       right: 0;
       padding: 12px 14px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.45) 75%, transparent);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5) 75%, transparent);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -158,7 +163,7 @@
 
     .theater-pill-btn {
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: #f8fafc;
       border-radius: 8px;
       padding: 6px 10px;
@@ -180,13 +185,19 @@
       color: #ffffff;
     }
 
+    .theater-pill-btn.mirror-active {
+      background: #8b5cf6;
+      border-color: #a78bfa;
+      color: #ffffff;
+    }
+
     .theater-bottom-bar {
       position: absolute;
       bottom: 48px;
       left: 0;
       right: 0;
       padding: 12px 16px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -194,11 +205,19 @@
       z-index: 55;
     }
 
+    .playback-tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .speed-control-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.4);
       padding: 4px 6px;
       border-radius: 99px;
@@ -210,7 +229,7 @@
       color: #cbd5e1;
       font-size: 0.76rem;
       font-weight: bold;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 99px;
       cursor: pointer;
     }
@@ -294,17 +313,17 @@
 
     .filter-row {
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
 
     .filter-tab {
       flex: 1;
-      padding: 6px 4px;
+      padding: 7px 6px;
       border-radius: 8px;
       border: 1px solid #334155;
       background: #0f172a;
       color: #94a3b8;
-      font-size: 0.73rem;
+      font-size: 0.76rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -316,12 +335,12 @@
     }
 
     .open-add-modal-btn {
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 8px;
       border: none;
       background: #38bdf8;
       color: #0f172a;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
@@ -348,7 +367,7 @@
 
     .video-card-item.is-selected {
       border-color: #38bdf8;
-      background: rgba(14, 116, 144, 0.25);
+      background: rgba(14, 116, 144, 0.22);
     }
 
     .video-card-item.is-playing {
@@ -363,6 +382,20 @@
       flex: 1;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .order-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .check-box {
@@ -424,6 +457,23 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    .order-move-btn {
+      width: 26px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .order-move-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
     }
 
     .star-btn {
@@ -542,8 +592,8 @@
   <div id="startOverlay">
     <h2 style="font-size: 1.45rem; color: #38bdf8;">🎬 AR カード動画リーダー</h2>
     <p style="color: #94a3b8; font-size: 0.86rem; line-height: 1.6;">
-      カメラにカードをかざすと動画が全画面で再生されます。<br>
-      再生中にお気に入り・選択・再生速度（0.5〜2倍）の操作が可能です。
+      実物カードをカメラにかざして動画を再生します。<br>
+      視聴中にお気に入り・選択・順番並び替えが可能です。
     </p>
     <button id="startArBtn" type="button">▶ スタートする</button>
   </div>
@@ -567,21 +617,25 @@
       <div class="theater-actions">
         <button type="button" id="theaterFavBtn" class="theater-pill-btn">☆ お気に入り</button>
         <button type="button" id="theaterSelBtn" class="theater-pill-btn">☐ 選択</button>
+        <button type="button" id="replayVideoBtn" class="theater-pill-btn" style="background:#0ea5e9; border-color:#38bdf8; color:#0f172a;">↻ もう一度</button>
         <button type="button" id="unmuteBtn" style="display:none; background:#f59e0b; color:#0f172a; border:none; border-radius:8px; padding:6px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">🔊 音声ON</button>
         <button type="button" id="theaterNextBtn" style="display:none; background:#10b981; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">⏭ 次へ</button>
-        <button type="button" id="closeTheaterBtn" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:0.8rem; font-weight:bold; cursor:pointer;">✕ 閉じる</button>
+        <button type="button" id="closeTheaterBtn" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:0.8rem; font-weight:bold; cursor:pointer;">✕ カメラに戻る</button>
       </div>
     </div>
 
     <video id="mainVideoPlayer" playsinline webkit-playsinline controls></video>
 
     <div class="theater-bottom-bar">
-      <div class="speed-control-row" id="speedControlRow">
-        <span style="font-size:0.72rem; color:#94a3b8; padding-left:6px;">速度:</span>
-        <button type="button" class="speed-btn" data-speed="0.5">0.5倍</button>
-        <button type="button" class="speed-btn active" data-speed="1">1倍</button>
-        <button type="button" class="speed-btn" data-speed="1.5">1.5倍</button>
-        <button type="button" class="speed-btn" data-speed="2">2倍</button>
+      <div class="playback-tools-row">
+        <button type="button" id="mirrorToggleBtn" class="theater-pill-btn" style="display:none; border-radius:99px;">⇄ 左右反転: OFF</button>
+        <div class="speed-control-row" id="speedControlRow">
+          <span style="font-size:0.72rem; color:#94a3b8; padding-left:6px;">速度:</span>
+          <button type="button" class="speed-btn" data-speed="0.5">0.5倍</button>
+          <button type="button" class="speed-btn active" data-speed="1">1倍</button>
+          <button type="button" class="speed-btn" data-speed="1.5">1.5倍</button>
+          <button type="button" class="speed-btn" data-speed="2">2倍</button>
+        </div>
       </div>
       <div id="theaterVideoTitle" style="font-size: 0.95rem; font-weight: bold; color: #f8fafc;"></div>
     </div>
@@ -634,42 +688,41 @@
   <!-- 下部操作パネル -->
   <div class="bottom-panel" id="bottomPanel">
     <div class="panel-handle-row" id="panelToggleHeader">
-      <span style="font-size: 0.9rem; font-weight: bold; color: #38bdf8;">🎬 登録・お気に入り・選択カード</span>
+      <span style="font-size: 0.9rem; font-weight: bold; color: #38bdf8;">🎬 お気に入り・選択・追加カード</span>
       <span id="panelToggleHint" style="font-size: 0.74rem; color: #94a3b8;">▼ 折りたたむ</span>
     </div>
 
     <div class="control-btn-grid">
       <button type="button" class="btn btn-fav-seq" id="playFavSeqBtn">★ お気に入り連続再生</button>
-      <button type="button" class="btn btn-sel-seq" id="playSelSeqBtn">▶ 選択カードを連続再生</button>
+      <button type="button" class="btn btn-sel-seq" id="playSelSeqBtn">▶ 選択順で連続再生</button>
       <button type="button" class="btn btn-next" id="nextVideoBtn">⏭ 次の動画へ</button>
-      <button type="button" class="btn btn-stop" id="stopVideoBtn">⏹ 再生停止</button>
+      <button type="button" class="btn btn-stop" id="stopVideoBtn">✕ カメラに戻る</button>
     </div>
 
     <div class="filter-row">
       <button type="button" class="filter-tab active" data-filter="fav">★ お気に入り (<span id="cntFav">0</span>)</button>
-      <button type="button" class="filter-tab" data-filter="selected">☑ 選択中 (<span id="cntSel">0</span>)</button>
-      <button type="button" class="filter-tab" data-filter="manage">⚙ カード設定 (<span id="cntAll">0</span>)</button>
-      <button type="button" class="open-add-modal-btn" id="openAddModalBtn">＋ 追加</button>
+      <button type="button" class="filter-tab" data-filter="selected">☑ 選択中・順番 (<span id="cntSel">0</span>)</button>
+      <button type="button" class="open-add-modal-btn" id="openAddModalBtn">＋ 自由カード追加 (<span id="cntCustom">0</span>)</button>
     </div>
 
     <div class="card-scroll-area" id="cardListContainer"></div>
   </div>
 
-  <!-- 新しいカード画像＆動画の登録 / 既存カード編集モーダル -->
+  <!-- 自由カード追加・編集モーダル -->
   <div id="addCardModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="modalHeaderTitle" style="font-size:1rem; color:#38bdf8;">＋ 新しいカード＆動画を登録</h3>
+        <h3 id="modalHeaderTitle" style="font-size:1rem; color:#38bdf8;">＋ 自由カード＆動画を登録</h3>
         <button type="button" id="closeAddModalBtn" style="background:none; border:none; color:#94a3b8; font-size:1.2rem; cursor:pointer;">✕</button>
       </div>
 
       <div class="field-group">
         <label class="field-label">1. カード名（タイトル）</label>
-        <input type="text" id="modalCardTitle" class="text-input" placeholder="例：誕生日カード、旅行の思い出" />
+        <input type="text" id="modalCardTitle" class="text-input" placeholder="例：オリジナル動作カード" />
       </div>
 
       <div class="field-group" id="modalImageFieldGroup">
-        <label class="field-label">2. 新しいカード画像を選択（カメラでかざして認識）</label>
+        <label class="field-label">2. カード画像を選択（カメラでかざして認識）</label>
         <input type="file" id="modalCardImageFile" class="file-input" accept="image/*" />
         <img id="modalCardPreview" class="preview-img" alt="カードプレビュー" />
         <span style="font-size:0.7rem; color:#94a3b8;">※余白を切ったカード画像を登録すると認識精度が上がります</span>
@@ -682,7 +735,12 @@
 
       <div class="field-group">
         <label class="field-label">または 動画ファイル名 / URL を直接入力</label>
-        <input type="text" id="modalVideoUrl" class="text-input" placeholder="./video1.mp4 や https://..." />
+        <input type="text" id="modalVideoUrl" class="text-input" placeholder="./custom.mp4 や https://..." />
+      </div>
+
+      <div class="field-group" style="flex-direction:row; align-items:center; gap:8px;">
+        <input type="checkbox" id="modalAllowMirror" checked style="width:18px; height:18px;" />
+        <label for="modalAllowMirror" class="field-label" style="cursor:pointer;">この動画の左右反転（反対の手・足用）を許可する</label>
       </div>
 
       <button type="button" id="saveNewCardBtn" class="btn btn-sel-seq" style="padding:12px; font-size:0.9rem;">
@@ -693,48 +751,50 @@
 
   <script>
     // =========================================================
-    // ★ ここに30枚分の動画ファイル名（またはURL）を一気に記入！
-    //    上から順に targetIndex 0 〜 29 に対応します
+    // ★ 30枚分の設定（targetIndex 0 〜 29 に順番に対応）
+    //    allowMirror: true にすると再生時に「⇄ 左右反転」ボタンが出ます
+    //    allowMirror: false にすると左右反転ボタンは表示されません
     // =========================================================
-    const VIDEO_FILES = [
-      "./1_S→Z.mp4",   // 1枚目 (targetIndex: 0)
-      "./2_十字.mp4",   // 2枚目 (targetIndex: 1)
-      "./3_手払う.mp4",   // 3枚目 (targetIndex: 2)
-      "./4_腕払う.mp4",   // 4枚目 (targetIndex: 3)
-      "./5_足の開閉.mp4",   // 5枚目 (targetIndex: 4)
-      "./video6.mp4",   // 6枚目 (targetIndex: 5)
-      "./7_波.mp4",   // 7枚目 (targetIndex: 6)
-      "./video8.mp4",   // 8枚目 (targetIndex: 7)
-      "./9_時計.mp4",   // 9枚目 (targetIndex: 8)
-      "./video10.mp4",  // 10枚目 (targetIndex: 9)
-      "./11_約束.mp4",  // 11枚目 (targetIndex: 10)
-      "./12_指す.mp4",  // 12枚目 (targetIndex: 11)
-      "./13_手.mp4",  // 13枚目 (targetIndex: 12)
-      "./14_腕を横.mp4",  // 14枚目 (targetIndex: 13)
-      "./15_フレーム.mp4",  // 15枚目 (targetIndex: 14)
-      "./16_足を払う.mp4",  // 16枚目 (targetIndex: 15)
-      "./17_足と肘を合わせる.mp4",  // 17枚目 (targetIndex: 16)
-      "./18_黄色B.mp4",  // 18枚目 (targetIndex: 17)
-      "./19_パンチキック.mp4",  // 19枚目 (targetIndex: 18)
-      "./20_.mp4",  // 20枚目 (targetIndex: 19)
-      "./21_丸.mp4",  // 21枚目 (targetIndex: 20)
-      "./video22.mp4",  // 22枚目 (targetIndex: 21)
-      "./23_打つ.mp4",  // 23枚目 (targetIndex: 22)
-      "./24_赤C.mp4",  // 24枚目 (targetIndex: 23)
-      "./25_自分を指す.mp4",  // 25枚目 (targetIndex: 24)
-      "./26_片足を出す.mp4",  // 26枚目 (targetIndex: 25)
-      "./27_手を回す.mp4",  // 27枚目 (targetIndex: 26)
-      "./video28.mp4",  // 28枚目 (targetIndex: 27)
-      "./29_花.mp4",  // 29枚目 (targetIndex: 28)
-      "./video30.mp4"   // 30枚目 (targetIndex: 29)
+    const VIDEO_CONFIG = [
+      { title: "カード 1",  file: "./1_S→Z.mp4",  allowMirror: false  }, // 1枚目 (targetIndex: 0)
+      { title: "カード 2",  file: "./2_十字.mp4",  allowMirror: false  }, // 2枚目 (targetIndex: 1)
+      { title: "カード 3",  file: "./3_手払う.mp4",  allowMirror: false  }, // 3枚目 (targetIndex: 2)
+      { title: "カード 4",  file: "./4_腕払う.mp4",  allowMirror: true  }, // 4枚目 (targetIndex: 3)
+      { title: "カード 5",  file: "./5_足の開閉.mp4",  allowMirror: false  }, // 5枚目 (targetIndex: 4)
+      { title: "カード 6",  file: "./6_前に進む.mp4",  allowMirror: false  }, // 6枚目 (targetIndex: 5)
+      { title: "カード 7",  file: "./7_波.mp4",  allowMirror: true  }, // 7枚目 (targetIndex: 6)
+      { title: "カード 8",  file: "./8_横移動.mp4",  allowMirror: true  }, // 8枚目 (targetIndex: 7)
+      { title: "カード 9",  file: "./9_時計.mp4",  allowMirror: false  }, // 9枚目 (targetIndex: 8)
+      { title: "カード 10", file: "./10_チャールストン.mp4", allowMirror: true  }, // 10枚目 (targetIndex: 9)
+      { title: "カード 11", file: "./11_約束.mp4", allowMirror: false }, // 11枚目 (targetIndex: 10)
+      { title: "カード 12", file: "./12_指す.mp4", allowMirror: false }, // 12枚目 (targetIndex: 11)
+      { title: "カード 13", file: "./13_手.mp4", allowMirror: false }, // 13枚目 (targetIndex: 12)
+      { title: "カード 14", file: "./14_腕を横.mp4", allowMirror: true }, // 14枚目 (targetIndex: 13)
+      { title: "カード 15", file: "./15_フレーム.mp4", allowMirror: true }, // 15枚目 (targetIndex: 14)
+      { title: "カード 16", file: "./16_足を払う.mp4", allowMirror: true  }, // 16枚目 (targetIndex: 15)
+      { title: "カード 17", file: "./17_足と肘を合わせる.mp4", allowMirror: true  }, // 17枚目 (targetIndex: 16)
+      { title: "カード 18", file: "./18_黄色B.mp4", allowMirror: true  }, // 18枚目 (targetIndex: 17)
+      { title: "カード 19", file: "./19_黄色A.mp4", allowMirror: true  }, // 19枚目 (targetIndex: 18)
+      { title: "カード 20", file: "./20_お尻を横に出す.mp4", allowMirror: true  }, // 20枚目 (targetIndex: 19)
+      { title: "カード 21", file: "./21_丸.mp4", allowMirror: true }, // 21枚目 (targetIndex: 20)
+      { title: "カード 22", file: "./video22.mp4", allowMirror: false }, // 22枚目 (targetIndex: 21)
+      { title: "カード 23", file: "./23_打つ.mp4", allowMirror: true }, // 23枚目 (targetIndex: 22)
+      { title: "カード 24", file: "./24_赤C.mp4", allowMirror: false }, // 24枚目 (targetIndex: 23)
+      { title: "カード 25", file: "./25_自分を指す.mp4", allowMirror: false }, // 25枚目 (targetIndex: 24)
+      { title: "カード 26", file: "./26_片足を出す.mp4", allowMirror: true  }, // 26枚目 (targetIndex: 25)
+      { title: "カード 27", file: "./27_手を回す.mp4", allowMirror: true  }, // 27枚目 (targetIndex: 26)
+      { title: "カード 28", file: "./28_円を描く.mp4", allowMirror: true  }, // 28枚目 (targetIndex: 27)
+      { title: "カード 29", file: "./29_花.mp4", allowMirror: false  }, // 29枚目 (targetIndex: 28)
+      { title: "カード 30", file: "./30_赤A.mp4", allowMirror: true  }  // 30枚目 (targetIndex: 29)
     ];
 
-    const DEFAULT_VIDEO_CARDS = VIDEO_FILES.map((file, i) => ({
+    const DEFAULT_VIDEO_CARDS = VIDEO_CONFIG.map((cfg, i) => ({
       id: `preset_${i}`,
       type: "mindar",
       targetIndex: i,
-      title: `カード ${i + 1}`,
-      videoUrl: file,
+      title: cfg.title,
+      videoUrl: cfg.file,
+      allowMirror: cfg.allowMirror !== false,
       favorite: false
     }));
 
@@ -752,6 +812,8 @@
     const theaterVideoTitle = document.getElementById("theaterVideoTitle");
     const theaterFavBtn = document.getElementById("theaterFavBtn");
     const theaterSelBtn = document.getElementById("theaterSelBtn");
+    const replayVideoBtn = document.getElementById("replayVideoBtn");
+    const mirrorToggleBtn = document.getElementById("mirrorToggleBtn");
     const unmuteBtn = document.getElementById("unmuteBtn");
     const theaterNextBtn = document.getElementById("theaterNextBtn");
     const closeTheaterBtn = document.getElementById("closeTheaterBtn");
@@ -767,9 +829,9 @@
     const stopVideoBtn = document.getElementById("stopVideoBtn");
 
     const filterTabs = document.querySelectorAll(".filter-tab");
-    const cntAll = document.getElementById("cntAll");
     const cntFav = document.getElementById("cntFav");
     const cntSel = document.getElementById("cntSel");
+    const cntCustom = document.getElementById("cntCustom");
     const cardListContainer = document.getElementById("cardListContainer");
 
     const openAddModalBtn = document.getElementById("openAddModalBtn");
@@ -782,18 +844,21 @@
     const modalCardPreview = document.getElementById("modalCardPreview");
     const modalVideoFile = document.getElementById("modalVideoFile");
     const modalVideoUrl = document.getElementById("modalVideoUrl");
+    const modalAllowMirror = document.getElementById("modalAllowMirror");
     const saveNewCardBtn = document.getElementById("saveNewCardBtn");
 
     let videoCards = [];
-    let selectedSet = new Set();
+    // 選択順を保持する配列（カードIDを順番通りに格納）
+    let selectedOrderIds = [];
     let activeFilter = "fav";
-    let editingCardIndex = -1;
+    let editingCardId = null;
 
-    let playQueue = [];
+    let playQueueIds = [];
     let queuePos = -1;
     let queueLabel = "";
-    let currentPlayingIdx = -1;
+    let currentPlayingId = null;
     let currentPlaybackSpeed = 1;
+    let isVideoMirrored = false;
     let activeObjectUrls = new Map();
     let mindArReady = false;
 
@@ -817,7 +882,7 @@
     function bindMindArTargetEvents() {
       mindArScene.addEventListener("arReady", () => {
         mindArReady = true;
-        scanStatusText.textContent = "📷 AR準備完了！30枚または追加カードをかざしてください";
+        scanStatusText.textContent = "📷 AR準備完了！カードをかざすと動画が流れます";
       });
 
       mindArScene.addEventListener("arError", (e) => {
@@ -825,26 +890,26 @@
         scanStatusText.textContent = "⚠️ MindAR初期化エラー（targets.mind が壊れているか未配置です）";
       });
 
-      for (let i = 0; i < VIDEO_FILES.length; i++) {
+      for (let i = 0; i < VIDEO_CONFIG.length; i++) {
         const slotEl = document.getElementById(`targetSlot${i}`);
         if (!slotEl) continue;
 
         slotEl.addEventListener("targetFound", () => {
-          const cardIdx = videoCards.findIndex(c => c.type !== "custom" && Number(c.targetIndex) === i);
-          const targetIdx = cardIdx !== -1 ? cardIdx : i;
-          scanStatusText.textContent = `🎯 ARターゲット #${i + 1} を認識！`;
+          const card = videoCards.find(c => c.type !== "custom" && Number(c.targetIndex) === i);
+          if (!card) return;
+          scanStatusText.textContent = `🎯 ${card.title} を認識！`;
 
-          if (videoCards[targetIdx] && currentPlayingIdx !== targetIdx) {
-            playQueue = [];
+          if (currentPlayingId !== card.id) {
+            playQueueIds = [];
             queuePos = -1;
-            playVideoCard(targetIdx, false);
+            playVideoByCardId(card.id, false);
           }
         });
       }
     }
 
     // =========================================================
-    // IndexedDB（新規カード画像・ローカル動画の永続保存）
+    // IndexedDB（自由カード画像・ローカル動画の永続保存）
     // =========================================================
     const DB_NAME = "ArCardVideoStorageDB_30";
     const STORE_NAME = "mediaBlobs";
@@ -891,7 +956,7 @@
     }
 
     // =========================================================
-    // 2. 追加カード認識エンジン（色分布＋輪郭方向ヒストグラム）
+    // 2. 自由カード認識エンジン（色分布＋輪郭方向ヒストグラム）
     // =========================================================
     const customCardPatterns = [];
     const scanCanvas = document.createElement("canvas");
@@ -1007,7 +1072,7 @@
     let matchStreakCount = 0;
 
     function updateScanGuideVisibility() {
-      if (customCardPatterns.length > 0 && currentPlayingIdx === -1) {
+      if (customCardPatterns.length > 0 && currentPlayingId === null) {
         scanGuideBox.classList.add("visible");
       } else {
         scanGuideBox.classList.remove("visible");
@@ -1019,7 +1084,7 @@
 
       customScanTimer = setInterval(() => {
         updateScanGuideVisibility();
-        if (customCardPatterns.length === 0 || currentPlayingIdx !== -1) return;
+        if (customCardPatterns.length === 0 || currentPlayingId !== null) return;
 
         const camVideo = findActiveCameraVideo();
         if (!camVideo) return;
@@ -1080,11 +1145,10 @@
 
           if (matchStreakCount >= 2) {
             matchStreakCount = 0;
-            const targetIdx = videoCards.findIndex(c => c.id === bestCardId);
-            if (targetIdx !== -1 && currentPlayingIdx !== targetIdx) {
-              playQueue = [];
+            if (currentPlayingId !== bestCardId) {
+              playQueueIds = [];
               queuePos = -1;
-              playVideoCard(targetIdx, false);
+              playVideoByCardId(bestCardId, false);
             }
           }
         } else {
@@ -1164,47 +1228,87 @@
     }
 
     async function loadCardsFromLocal() {
-      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v3") || "null");
+      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v4") || "null");
+      const savedOrder = JSON.parse(localStorage.getItem("ar_video_selected_order_v4") || "[]");
+
       if (Array.isArray(saved) && saved.length > 0) {
         videoCards = saved.map(card => {
-          if (card.type === "mindar" && !card.manualEdited && VIDEO_FILES[card.targetIndex] !== undefined) {
-            return { ...card, videoUrl: VIDEO_FILES[card.targetIndex] };
+          if (card.type === "mindar" && VIDEO_CONFIG[card.targetIndex] !== undefined) {
+            const cfg = VIDEO_CONFIG[card.targetIndex];
+            return {
+              ...card,
+              title: cfg.title,
+              videoUrl: cfg.file,
+              allowMirror: cfg.allowMirror !== false
+            };
           }
           return card;
         });
       } else {
         videoCards = DEFAULT_VIDEO_CARDS.map(c => ({ ...c }));
       }
+
+      if (Array.isArray(savedOrder)) {
+        selectedOrderIds = savedOrder.filter(id => videoCards.some(c => c.id === id));
+      }
+
       await hydrateCustomMedia();
       renderCardList();
     }
 
     function saveCards() {
       const clean = videoCards.map(({ _previewUrl, ...rest }) => rest);
-      localStorage.setItem("ar_video_cards_30_v3", JSON.stringify(clean));
+      localStorage.setItem("ar_video_cards_30_v4", JSON.stringify(clean));
+      localStorage.setItem("ar_video_selected_order_v4", JSON.stringify(selectedOrderIds));
       updateTheaterOverlayState();
       renderCardList();
     }
 
+    function toggleSelectCardId(cardId) {
+      const idx = selectedOrderIds.indexOf(cardId);
+      if (idx !== -1) {
+        selectedOrderIds.splice(idx, 1);
+      } else {
+        selectedOrderIds.push(cardId);
+      }
+      saveCards();
+    }
+
     // =========================================================
-    // 動画再生・連続再生・再生中お気に入り＆選択・速度調整
+    // 動画再生・連続再生・お気に入り＆選択・指定付き左右反転・速度調整
     // =========================================================
     function updateTheaterOverlayState() {
-      if (currentPlayingIdx < 0 || !videoCards[currentPlayingIdx]) return;
-      const card = videoCards[currentPlayingIdx];
-      const isSel = selectedSet.has(currentPlayingIdx);
+      if (!currentPlayingId) return;
+      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!card) return;
 
-      // お気に入りボタン状態更新
+      const isSel = selectedOrderIds.includes(card.id);
+
       theaterFavBtn.textContent = card.favorite ? "★ お気に入り済" : "☆ お気に入り";
       theaterFavBtn.classList.toggle("fav-active", !!card.favorite);
 
-      // 選択ボタン状態更新
       theaterSelBtn.textContent = isSel ? "☑ 選択中" : "☐ 選択";
       theaterSelBtn.classList.toggle("sel-active", isSel);
 
-      // タイトル更新
-      theaterVideoTitle.textContent = `${card.favorite ? "★ " : ""}${card.title}`;
+      // コード側で allowMirror: true が指定されたカードのみ左右反転ボタンを表示
+      if (card.allowMirror) {
+        mirrorToggleBtn.style.display = "inline-block";
+        mirrorToggleBtn.textContent = isVideoMirrored ? "⇄ 左右反転: ON" : "⇄ 左右反転: OFF";
+        mirrorToggleBtn.classList.toggle("mirror-active", isVideoMirrored);
+        mainVideoPlayer.classList.toggle("mirrored", isVideoMirrored);
+      } else {
+        mirrorToggleBtn.style.display = "none";
+        mainVideoPlayer.classList.remove("mirrored");
+      }
+
+      const mirrorBadge = (card.allowMirror && isVideoMirrored) ? "【左右反転中】" : "";
+      theaterVideoTitle.textContent = `${mirrorBadge}${card.favorite ? "★ " : ""}${card.title}`;
     }
+
+    mirrorToggleBtn.addEventListener("click", () => {
+      isVideoMirrored = !isVideoMirrored;
+      updateTheaterOverlayState();
+    });
 
     function applyPlaybackSpeed(speed) {
       currentPlaybackSpeed = speed;
@@ -1221,26 +1325,34 @@
       });
     });
 
-    // 再生中にお気に入り切り替え
     theaterFavBtn.addEventListener("click", () => {
-      if (currentPlayingIdx < 0 || !videoCards[currentPlayingIdx]) return;
-      videoCards[currentPlayingIdx].favorite = !videoCards[currentPlayingIdx].favorite;
+      if (!currentPlayingId) return;
+      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!card) return;
+      card.favorite = !card.favorite;
       saveCards();
     });
 
-    // 再生中に連続再生用の選択切り替え
     theaterSelBtn.addEventListener("click", () => {
-      if (currentPlayingIdx < 0 || !videoCards[currentPlayingIdx]) return;
-      if (selectedSet.has(currentPlayingIdx)) {
-        selectedSet.delete(currentPlayingIdx);
-      } else {
-        selectedSet.add(currentPlayingIdx);
-      }
-      updateTheaterOverlayState();
-      renderCardList();
+      if (!currentPlayingId) return;
+      toggleSelectCardId(currentPlayingId);
     });
 
-    function stopVideoPlayback() {
+    // もう一度再生ボタン
+    replayVideoBtn.addEventListener("click", () => {
+      if (!currentPlayingId) return;
+      mainVideoPlayer.currentTime = 0;
+      mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+      mainVideoPlayer.play().catch(() => {});
+      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (card) {
+        theaterQueueBadge.textContent = `▶ 再生中`;
+        scanStatusText.textContent = `🎬 再生中: ${card.title}`;
+      }
+    });
+
+    // カメラに戻る（明示的に閉じるボタンを押したときだけ実行）
+    function returnToCameraMode() {
       mainVideoPlayer.pause();
       mainVideoPlayer.removeAttribute("src");
       mainVideoPlayer.load();
@@ -1248,10 +1360,10 @@
       unmuteBtn.style.display = "none";
       theaterNextBtn.style.display = "none";
 
-      playQueue = [];
+      playQueueIds = [];
       queuePos = -1;
       queueLabel = "";
-      currentPlayingIdx = -1;
+      currentPlayingId = null;
       scanStatusText.textContent = mindArReady
         ? "📷 AR準備完了！カードをかざすと動画が流れます"
         : "📷 カードをかざすと動画が流れます";
@@ -1259,19 +1371,19 @@
       renderCardList();
     }
 
-    async function playVideoCard(idx, fromQueue = false) {
-      const card = videoCards[idx];
+    async function playVideoByCardId(cardId, fromQueue = false) {
+      const card = videoCards.find(c => c.id === cardId);
       if (!card) {
-        stopVideoPlayback();
+        returnToCameraMode();
         return;
       }
 
-      currentPlayingIdx = idx;
+      currentPlayingId = card.id;
       updateScanGuideVisibility();
       videoTheaterOverlay.classList.add("active");
       unmuteBtn.style.display = "none";
 
-      const hasNextInQueue = fromQueue && playQueue.length > 0 && queuePos + 1 < playQueue.length;
+      const hasNextInQueue = fromQueue && playQueueIds.length > 0 && queuePos + 1 < playQueueIds.length;
       theaterNextBtn.style.display = hasNextInQueue ? "inline-block" : "none";
 
       const srcUrl = await resolveCardVideoSrc(card);
@@ -1279,8 +1391,8 @@
       mainVideoPlayer.src = srcUrl;
       mainVideoPlayer.playbackRate = currentPlaybackSpeed;
 
-      if (fromQueue && playQueue.length > 0) {
-        theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueue.length}）`;
+      if (fromQueue && playQueueIds.length > 0) {
+        theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueueIds.length}）`;
       } else {
         theaterQueueBadge.textContent = `▶ 再生中`;
       }
@@ -1311,78 +1423,75 @@
     });
 
     theaterNextBtn.addEventListener("click", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
+      if (playQueueIds.length > 0 && queuePos + 1 < playQueueIds.length) {
         queuePos++;
-        playVideoCard(playQueue[queuePos], true);
+        playVideoByCardId(playQueueIds[queuePos], true);
       }
     });
 
+    // 動画が1回見終わったときの挙動：自動でカメラに戻らず、シアター画面のまま待機する
     mainVideoPlayer.addEventListener("ended", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
+      if (playQueueIds.length > 0 && queuePos + 1 < playQueueIds.length) {
         queuePos++;
-        playVideoCard(playQueue[queuePos], true);
+        playVideoByCardId(playQueueIds[queuePos], true);
       } else {
-        const finishedName = queueLabel;
-        stopVideoPlayback();
-        if (finishedName) {
-          scanStatusText.textContent = `✅ ${finishedName} が完了しました`;
-        }
+        const finishedLabel = queueLabel ? `${queueLabel} 完了` : "再生終了";
+        theaterQueueBadge.textContent = `⏹ ${finishedLabel}（「↻ もう一度」または「✕ カメラに戻る」）`;
+        theaterNextBtn.style.display = "none";
       }
     });
 
-    function startQueuePlayback(indices, label) {
-      if (!indices || indices.length === 0) {
+    function startQueuePlayback(cardIds, label) {
+      if (!cardIds || cardIds.length === 0) {
         scanStatusText.textContent = label.includes("お気に入り")
-          ? "⚠️「⚙ カード設定」から「☆」を押してお気に入り登録してください"
-          : "⚠️「⚙ カード設定」からカードをタップして選択（☑）してください";
+          ? "⚠️ カード再生中に「☆ お気に入り」を押して登録してください"
+          : "⚠️ カード再生中に「☐ 選択」を押して登録してください";
         return;
       }
-      playQueue = [...indices];
+      playQueueIds = [...cardIds];
       queuePos = 0;
       queueLabel = label;
-      playVideoCard(playQueue[0], true);
+      playVideoByCardId(playQueueIds[0], true);
     }
 
     playFavSeqBtn.addEventListener("click", () => {
-      const favIndices = videoCards
-        .map((c, idx) => (c.favorite ? idx : -1))
-        .filter(idx => idx !== -1);
-      startQueuePlayback(favIndices, "★ お気に入り連続再生");
+      const favIds = videoCards.filter(c => c.favorite).map(c => c.id);
+      startQueuePlayback(favIds, "★ お気に入り連続再生");
     });
 
     playSelSeqBtn.addEventListener("click", () => {
-      const selIndices = Array.from(selectedSet)
-        .filter(idx => idx >= 0 && idx < videoCards.length)
-        .sort((a, b) => a - b);
-      startQueuePlayback(selIndices, "▶ 選択カード連続再生");
+      const validSelIds = selectedOrderIds.filter(id => videoCards.some(c => c.id === id));
+      startQueuePlayback(validSelIds, "▶ 選択順連続再生");
     });
 
     nextVideoBtn.addEventListener("click", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
+      if (playQueueIds.length > 0 && queuePos + 1 < playQueueIds.length) {
         queuePos++;
-        playVideoCard(playQueue[queuePos], true);
-      } else if (currentPlayingIdx >= 0) {
-        stopVideoPlayback();
+        playVideoByCardId(playQueueIds[queuePos], true);
+      } else if (currentPlayingId) {
+        returnToCameraMode();
       }
     });
 
-    stopVideoBtn.addEventListener("click", stopVideoPlayback);
-    closeTheaterBtn.addEventListener("click", stopVideoPlayback);
+    stopVideoBtn.addEventListener("click", returnToCameraMode);
+    closeTheaterBtn.addEventListener("click", returnToCameraMode);
 
     // =========================================================
-    // 新しいカード画像＆動画の登録 / 既存カード編集モーダル
+    // 自由カード追加・編集モーダル
     // =========================================================
-    function openCardModal(editIdx = -1) {
-      editingCardIndex = editIdx;
+    function openCardModal(editId = null) {
+      editingCardId = editId;
       modalCardImageFile.value = "";
       modalVideoFile.value = "";
 
-      if (editIdx >= 0 && videoCards[editIdx]) {
-        const c = videoCards[editIdx];
-        modalHeaderTitle.textContent = `✎「${c.title}」の動画を編集`;
+      if (editId) {
+        const c = videoCards.find(item => item.id === editId);
+        if (!c) return;
+        modalHeaderTitle.textContent = `✎「${c.title}」を編集`;
         modalCardTitle.value = c.title;
         modalVideoUrl.value = c.videoUrl || "";
-        modalImageFieldGroup.style.display = c.type === "custom" ? "flex" : "none";
+        modalAllowMirror.checked = c.allowMirror !== false;
+        modalImageFieldGroup.style.display = "flex";
         if (c._previewUrl) {
           modalCardPreview.src = c._previewUrl;
           modalCardPreview.style.display = "block";
@@ -1390,16 +1499,17 @@
           modalCardPreview.style.display = "none";
         }
       } else {
-        modalHeaderTitle.textContent = "＋ 新しいカード＆動画を登録";
+        modalHeaderTitle.textContent = "＋ 自由カード＆動画を登録";
         modalCardTitle.value = "";
         modalVideoUrl.value = "";
+        modalAllowMirror.checked = true;
         modalImageFieldGroup.style.display = "flex";
         modalCardPreview.style.display = "none";
       }
       addCardModal.classList.add("open");
     }
 
-    openAddModalBtn.addEventListener("click", () => openCardModal(-1));
+    openAddModalBtn.addEventListener("click", () => openCardModal(null));
 
     closeAddModalBtn.addEventListener("click", () => {
       addCardModal.classList.remove("open");
@@ -1420,12 +1530,13 @@
       const vidFile = modalVideoFile.files[0];
       const rawUrl = normalizeMediaUrl(modalVideoUrl.value);
 
-      if (editingCardIndex >= 0) {
-        const target = videoCards[editingCardIndex];
+      if (editingCardId) {
+        const target = videoCards.find(c => c.id === editingCardId);
+        if (!target) return;
         target.title = modalCardTitle.value.trim() || target.title;
-        target.manualEdited = true;
+        target.allowMirror = modalAllowMirror.checked;
 
-        if (imgFile && target.type === "custom") {
+        if (imgFile) {
           const imgKey = target.imageBlobKey || `img_${target.id}`;
           await putBlobToDB(imgKey, imgFile);
           target.imageBlobKey = imgKey;
@@ -1454,7 +1565,7 @@
       }
 
       if (!imgFile) {
-        alert("新しいカード画像を選択してください。");
+        alert("カード画像を選択してください。");
         return;
       }
       if (!vidFile && !rawUrl) {
@@ -1463,7 +1574,7 @@
       }
 
       const newId = `custom_${Date.now()}`;
-      const title = modalCardTitle.value.trim() || `追加カード ${videoCards.length + 1}`;
+      const title = modalCardTitle.value.trim() || `自由カード ${videoCards.filter(c => c.type === "custom").length + 1}`;
 
       const imageBlobKey = `img_${newId}`;
       await putBlobToDB(imageBlobKey, imgFile);
@@ -1482,6 +1593,7 @@
         imageBlobKey,
         videoBlobKey,
         videoUrl: rawUrl,
+        allowMirror: modalAllowMirror.checked,
         favorite: false
       });
 
@@ -1492,43 +1604,66 @@
     });
 
     // =========================================================
-    // カード一覧描画
+    // カード一覧描画（お気に入り / 選択中＋順番並び替え）
+    // ※プリセット30枚はスキャン・お気に入り・選択したものだけ表示
     // =========================================================
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function renderCardList() {
-      selectedSet.forEach(idx => {
-        if (idx < 0 || idx >= videoCards.length) selectedSet.delete(idx);
-      });
+    function moveSelectedOrder(posIdx, delta) {
+      const targetPos = posIdx + delta;
+      if (targetPos < 0 || targetPos >= selectedOrderIds.length) return;
+      const temp = selectedOrderIds[posIdx];
+      selectedOrderIds[posIdx] = selectedOrderIds[targetPos];
+      selectedOrderIds[targetPos] = temp;
+      saveCards();
+    }
 
-      const favCount = videoCards.filter(c => c.favorite).length;
-      cntAll.textContent = videoCards.length;
-      cntFav.textContent = favCount;
-      cntSel.textContent = selectedSet.size;
+    function renderCardList() {
+      selectedOrderIds = selectedOrderIds.filter(id => videoCards.some(c => c.id === id));
+
+      const favCards = videoCards.filter(c => c.favorite);
+      const customCards = videoCards.filter(c => c.type === "custom");
+
+      cntFav.textContent = favCards.length;
+      cntSel.textContent = selectedOrderIds.length;
+      cntCustom.textContent = customCards.length;
 
       cardListContainer.innerHTML = "";
 
-      const filtered = videoCards
-        .map((card, idx) => ({ card, idx }))
-        .filter(({ card, idx }) => {
-          if (activeFilter === "fav") return card.favorite;
-          if (activeFilter === "selected") return selectedSet.has(idx);
-          return true;
+      // 表示対象リストの構築
+      let displayEntries = [];
+      if (activeFilter === "fav") {
+        // お気に入り登録済みカード ＋ 追加した自由カード
+        const seen = new Set();
+        [...favCards, ...customCards].forEach(c => {
+          if (!seen.has(c.id)) {
+            seen.add(c.id);
+            displayEntries.push({ card: c, orderIndex: -1 });
+          }
         });
+      } else {
+        // 「選択中・順番」タブ：選択された順番通りに並べる
+        selectedOrderIds.forEach((id, orderIdx) => {
+          const c = videoCards.find(item => item.id === id);
+          if (c) {
+            displayEntries.push({ card: c, orderIndex: orderIdx });
+          }
+        });
+      }
 
-      if (filtered.length === 0) {
+      if (displayEntries.length === 0) {
         const emptyMsg = activeFilter === "fav"
-          ? "お気に入り登録されたカードはありません（動画再生中または「⚙ カード設定」から☆をタップ）"
-          : "選択中のカードはありません（動画再生中または「⚙ カード設定」から選択）";
+          ? "実物カードをカメラにかざして動画を再生し、「☆ お気に入り」を押すとここに表示されます。"
+          : "動画再生中に「☐ 選択」を押すとここに並び、連続再生の順番を入れ替えられます。";
         cardListContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:14px 8px; line-height:1.5;">${emptyMsg}</div>`;
         return;
       }
 
-      filtered.forEach(({ card, idx }) => {
-        const isSel = selectedSet.has(idx);
-        const isPlay = currentPlayingIdx === idx;
+      displayEntries.forEach(({ card, orderIndex }) => {
+        const isSel = selectedOrderIds.includes(card.id);
+        const isPlay = currentPlayingId === card.id;
         const canDirectPlay = card.favorite || isSel;
 
         const row = document.createElement("div");
@@ -1541,15 +1676,19 @@
 
         const thumbHtml = card._previewUrl
           ? `<img src="${card._previewUrl}" class="card-thumb" alt="card" />`
-          : `<div class="card-thumb">#${(card.targetIndex ?? idx) + 1}</div>`;
+          : `<div class="card-thumb">#${(card.targetIndex ?? 0) + 1}</div>`;
 
-        const videoSourceLabel = card.videoBlobKey ? "端末動画" : (card.videoUrl || "未設定");
+        const orderOrCheckHtml = activeFilter === "selected"
+          ? `<div class="order-badge">${orderIndex + 1}</div>`
+          : `<div class="check-box">${isSel ? "✓" : ""}</div>`;
+
+        const mirrorLabel = card.allowMirror ? " ・ 反転可" : "";
         const badgeText = card.type === "custom"
-          ? `登録カード ・ ${videoSourceLabel}`
-          : `AR #${card.targetIndex + 1} ・ ${videoSourceLabel}`;
+          ? `自由カード${mirrorLabel}`
+          : `AR #${card.targetIndex + 1}${mirrorLabel}`;
 
         left.innerHTML = `
-          <div class="check-box">${isSel ? "✓" : ""}</div>
+          ${orderOrCheckHtml}
           ${thumbHtml}
           <div style="overflow:hidden;">
             <div class="card-title-text">${escapeHtml(card.title)}</div>
@@ -1557,17 +1696,37 @@
           </div>
         `;
         left.addEventListener("click", () => {
-          if (selectedSet.has(idx)) {
-            selectedSet.delete(idx);
-          } else {
-            selectedSet.add(idx);
-          }
-          updateTheaterOverlayState();
-          renderCardList();
+          toggleSelectCardId(card.id);
         });
 
         const right = document.createElement("div");
         right.className = "card-right-btns";
+
+        // 「選択中・順番」タブでは順番入れ替え（↑ ↓）ボタンを表示
+        if (activeFilter === "selected") {
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "order-move-btn";
+          upBtn.textContent = "↑";
+          upBtn.disabled = orderIndex === 0;
+          upBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveSelectedOrder(orderIndex, -1);
+          });
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "order-move-btn";
+          downBtn.textContent = "↓";
+          downBtn.disabled = orderIndex === displayEntries.length - 1;
+          downBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            moveSelectedOrder(orderIndex, 1);
+          });
+
+          right.appendChild(upBtn);
+          right.appendChild(downBtn);
+        }
 
         const starBtn = document.createElement("button");
         starBtn.type = "button";
@@ -1575,52 +1734,52 @@
         starBtn.textContent = card.favorite ? "★" : "☆";
         starBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          videoCards[idx].favorite = !videoCards[idx].favorite;
+          card.favorite = !card.favorite;
           saveCards();
         });
         right.appendChild(starBtn);
 
-        if (canDirectPlay && activeFilter !== "manage") {
+        if (canDirectPlay) {
           const playBtn = document.createElement("button");
           playBtn.type = "button";
           playBtn.className = "play-one-btn";
           playBtn.textContent = isPlay ? "🎬 再生中" : "▶ 再生";
           playBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            playQueue = [];
+            playQueueIds = [];
             queuePos = -1;
-            playVideoCard(idx, false);
+            playVideoByCardId(card.id, false);
           });
           right.appendChild(playBtn);
         }
 
-        if (activeFilter === "manage") {
+        // 自由カード（custom）のときだけ編集・削除ボタンを表示
+        if (card.type === "custom") {
           const editBtn = document.createElement("button");
           editBtn.type = "button";
           editBtn.className = "edit-btn";
           editBtn.textContent = "✎";
           editBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openCardModal(idx);
+            openCardModal(card.id);
           });
           right.appendChild(editBtn);
 
-          if (card.type === "custom") {
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "del-btn";
-            delBtn.textContent = "🗑";
-            delBtn.addEventListener("click", async (e) => {
-              e.stopPropagation();
-              if (!confirm(`「${card.title}」を削除しますか？`)) return;
-              await deleteBlobFromDB(card.imageBlobKey);
-              await deleteBlobFromDB(card.videoBlobKey);
-              videoCards.splice(idx, 1);
-              await hydrateCustomMedia();
-              saveCards();
-            });
-            right.appendChild(delBtn);
-          }
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-btn";
+          delBtn.textContent = "🗑";
+          delBtn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            if (!confirm(`「${card.title}」を削除しますか？`)) return;
+            await deleteBlobFromDB(card.imageBlobKey);
+            await deleteBlobFromDB(card.videoBlobKey);
+            videoCards = videoCards.filter(c => c.id !== card.id);
+            selectedOrderIds = selectedOrderIds.filter(id => id !== card.id);
+            await hydrateCustomMedia();
+            saveCards();
+          });
+          right.appendChild(delBtn);
         }
 
         row.appendChild(left);
