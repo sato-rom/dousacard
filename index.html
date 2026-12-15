@@ -112,7 +112,7 @@
       border-radius: 99px;
     }
 
-    /* 自由カード認識時のAR風フローティング動画枠（カメラ画面上に重ねる） */
+    /* 自由カード認識時のAR風フローティング動画枠 */
     #customArFloatingBox {
       position: fixed;
       top: 40%;
@@ -230,38 +230,67 @@
       object-fit: contain;
     }
 
+    /* 上部バー：左に「← 戻る」、右に「ボタン横一列＋その下に状態テキスト」 */
     .theater-top-bar {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       padding: 12px 14px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.45) 75%, transparent);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.55) 75%, transparent);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       z-index: 65;
     }
 
-    .theater-actions {
+    .theater-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theater-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .theater-actions-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
       justify-content: flex-end;
+      gap: 5px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
     }
 
     .theater-pill-btn {
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #f8fafc;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
+      padding: 6px 9px;
+      font-size: 0.74rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .theater-pill-btn.fav-active {
@@ -280,6 +309,21 @@
       background: #8b5cf6;
       border-color: #a78bfa;
       color: #ffffff;
+    }
+
+    .theater-status-subtext {
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 0.76rem;
+      text-align: right;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .theater-bottom-bar {
@@ -730,17 +774,22 @@
     </div>
   </div>
 
-  <!-- 「詳しく見る」を押したときの全画面シアター（速度・反転・連続再生） -->
+  <!-- 「詳しく見る」を押したときの全画面シアター（左に「← 戻る」、右に「ボタン横一列＋その下に状態テキスト」） -->
   <div id="videoTheaterOverlay">
     <div class="theater-top-bar">
-      <span id="theaterQueueBadge" style="color: #38bdf8; font-weight: bold; font-size: 0.82rem;">▶ 詳細再生</span>
-      <div class="theater-actions">
-        <button type="button" id="theaterFavBtn" class="theater-pill-btn">☆ お気に入り</button>
-        <button type="button" id="theaterAddSelBtn" class="theater-pill-btn">＋ 通常版を追加 (0)</button>
-        <button type="button" id="replayVideoBtn" class="theater-pill-btn" style="background:#0ea5e9; border-color:#38bdf8; color:#0f172a;">↻ もう一度</button>
-        <button type="button" id="unmuteBtn" style="display:none; background:#f59e0b; color:#0f172a; border:none; border-radius:8px; padding:7px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">🔊 音声ON</button>
-        <button type="button" id="theaterNextBtn" style="display:none; background:#10b981; color:#fff; border:none; border-radius:8px; padding:7px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">⏭ 次へ</button>
-        <button type="button" id="closeTheaterBtn" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:0.8rem; font-weight:bold; cursor:pointer;">✕ カメラに戻る</button>
+      <!-- 左側：直感的に戻れる矢印付き「戻る」ボタン -->
+      <button type="button" id="closeTheaterBtn" class="theater-back-btn">← 戻る</button>
+
+      <!-- 右側：上段に操作ボタン横一列、その下にステータス文字 -->
+      <div class="theater-right-stack">
+        <div class="theater-actions-row">
+          <button type="button" id="theaterFavBtn" class="theater-pill-btn">☆ お気に入り</button>
+          <button type="button" id="theaterAddSelBtn" class="theater-pill-btn">＋ 通常版追加 (0)</button>
+          <button type="button" id="replayVideoBtn" class="theater-pill-btn" style="background:#0ea5e9; border-color:#38bdf8; color:#0f172a;">↻ もう一度</button>
+          <button type="button" id="unmuteBtn" style="display:none; background:#f59e0b; color:#0f172a; border:none; border-radius:8px; padding:6px 9px; font-size:0.74rem; font-weight:bold; cursor:pointer; flex-shrink:0;">🔊 音声ON</button>
+          <button type="button" id="theaterNextBtn" style="display:none; background:#10b981; color:#fff; border:none; border-radius:8px; padding:6px 9px; font-size:0.74rem; font-weight:bold; cursor:pointer; flex-shrink:0;">⏭ 次へ</button>
+        </div>
+        <div id="theaterQueueBadge" class="theater-status-subtext">▶ 詳細再生中</div>
       </div>
     </div>
 
@@ -818,8 +867,8 @@
     </div>
 
     <div class="seq-play-row">
-      <button type="button" class="btn btn-fav-seq" id="playFavSeqBtn">★ お気に入り連続再生</button>
-      <button type="button" class="btn btn-sel-seq" id="playSelSeqBtn">▶ 選択順で連続再生</button>
+      <button type="button" class="btn btn-fav-seq" id="playFavSeqBtn">🔁 お気に入り連続再生</button>
+      <button type="button" class="btn btn-sel-seq" id="playSelSeqBtn">🔁 選択順で連続再生</button>
     </div>
 
     <div class="filter-row">
@@ -1042,7 +1091,6 @@
       const slotEl = document.getElementById(`targetSlot${targetIndex}`);
       if (!slotEl) return;
 
-      // 他のスロットのAR平面を非表示にする
       arPlaneEntities.forEach((plane, idx) => {
         plane.setAttribute("visible", idx === targetIndex ? "true" : "false");
       });
@@ -1094,7 +1142,6 @@
         const slotEl = document.getElementById(`targetSlot${i}`);
         if (!slotEl) continue;
 
-        // カードの上に重なるAR動画プレーンを生成
         const arPlane = document.createElement("a-video");
         arPlane.setAttribute("src", "#arOverlayVideo");
         arPlane.setAttribute("position", "0 0 0.02");
@@ -1105,7 +1152,6 @@
         arPlaneEntities.set(i, arPlane);
 
         slotEl.addEventListener("targetFound", () => {
-          // シアター（「詳しく見る」）を開いている最中は邪魔しない
           if (theaterPlayingId) return;
 
           const card = videoCards.find(c => c.type !== "custom" && Number(c.targetIndex) === i);
@@ -1152,7 +1198,6 @@
     openTheaterFromArBtn.addEventListener("click", () => {
       if (!activeArCardId) return;
       const targetId = activeArCardId;
-      // AR上の動画は一時停止して詳細シアターを開く
       arOverlayVideo.pause();
       customArFloatingVideo.pause();
       customArFloatingBox.classList.remove("visible");
@@ -1542,8 +1587,8 @@
     }
 
     async function loadCardsFromLocal() {
-      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v8") || "null");
-      const savedOrder = JSON.parse(localStorage.getItem("ar_video_selected_order_v8") || "[]");
+      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v9") || "null");
+      const savedOrder = JSON.parse(localStorage.getItem("ar_video_selected_order_v9") || "[]");
 
       if (Array.isArray(saved) && saved.length > 0) {
         videoCards = saved.map(card => {
@@ -1574,8 +1619,8 @@
 
     function saveCards() {
       const clean = videoCards.map(({ _previewUrl, ...rest }) => rest);
-      localStorage.setItem("ar_video_cards_30_v8", JSON.stringify(clean));
-      localStorage.setItem("ar_video_selected_order_v8", JSON.stringify(selectedQueueItems));
+      localStorage.setItem("ar_video_cards_30_v9", JSON.stringify(clean));
+      localStorage.setItem("ar_video_selected_order_v9", JSON.stringify(selectedQueueItems));
       updateArActionCardUI();
       updateTheaterOverlayState();
       renderCardList();
@@ -1589,7 +1634,7 @@
     }
 
     // =========================================================
-    // 3. 「詳しく見る」詳細シアター再生（速度変更・左右反転・連続再生）
+    // 3. 「詳しく見る」詳細シアター再生（全体リピート連続再生・速度・反転）
     // =========================================================
     function updateTheaterOverlayState() {
       if (!theaterPlayingId) return;
@@ -1603,7 +1648,7 @@
       theaterFavBtn.textContent = card.favorite ? "★ お気に入り済" : "☆ お気に入り";
       theaterFavBtn.classList.toggle("fav-active", !!card.favorite);
 
-      const modeText = effectiveMirror ? "反転版を追加" : "通常版を追加";
+      const modeText = effectiveMirror ? "反転版追加" : "通常版追加";
       theaterAddSelBtn.textContent = `＋ ${modeText} (${selectedCount})`;
       theaterAddSelBtn.classList.toggle("sel-active", selectedCount > 0);
 
@@ -1686,7 +1731,11 @@
       theaterVideoPlayer.currentTime = 0;
       theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
       theaterVideoPlayer.play().catch(() => {});
-      theaterQueueBadge.textContent = `▶ 詳細再生中`;
+      if (playQueue.length > 0) {
+        theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueue.length}）リピート中`;
+      } else {
+        theaterQueueBadge.textContent = `▶ 詳細再生中`;
+      }
     });
 
     function returnToCameraMode() {
@@ -1731,8 +1780,9 @@
       videoTheaterOverlay.classList.add("active");
       unmuteBtn.style.display = "none";
 
-      const hasNextInQueue = fromQueue && playQueue.length > 0 && queuePos + 1 < playQueue.length;
-      theaterNextBtn.style.display = hasNextInQueue ? "inline-block" : "none";
+      // 連続再生モード中は2件以上あれば常に「⏭ 次へ」を表示（最後の動画でも1番目へ循環）
+      const hasQueueLoop = fromQueue && playQueue.length > 1;
+      theaterNextBtn.style.display = hasQueueLoop ? "inline-block" : "none";
 
       const useMirrorNow = Boolean(isVideoMirrored && hasMirrorVideo(card));
       const srcUrl = await resolveCardVideoSrc(card, useMirrorNow);
@@ -1742,7 +1792,7 @@
       theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
 
       if (fromQueue && playQueue.length > 0) {
-        theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueue.length}）`;
+        theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueue.length}）リピート中`;
       } else {
         theaterQueueBadge.textContent = `▶ 詳細再生中`;
       }
@@ -1772,22 +1822,25 @@
       unmuteBtn.style.display = "none";
     });
 
+    function advanceQueueWithLoop() {
+      if (playQueue.length === 0) return;
+      queuePos = (queuePos + 1) % playQueue.length;
+      const nextItem = playQueue[queuePos];
+      openTheaterByCardId(nextItem.cardId, true, nextItem.mirror);
+    }
+
     theaterNextBtn.addEventListener("click", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
-        queuePos++;
-        const nextItem = playQueue[queuePos];
-        openTheaterByCardId(nextItem.cardId, true, nextItem.mirror);
+      if (playQueue.length > 0) {
+        advanceQueueWithLoop();
       }
     });
 
+    // 連続再生時は最後の動画が終わったら1番目の動画へ戻って全体をリピート再生
     theaterVideoPlayer.addEventListener("ended", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
-        queuePos++;
-        const nextItem = playQueue[queuePos];
-        openTheaterByCardId(nextItem.cardId, true, nextItem.mirror);
+      if (playQueue.length > 0) {
+        advanceQueueWithLoop();
       } else {
-        const finishedLabel = queueLabel ? `${queueLabel} 完了` : "再生終了";
-        theaterQueueBadge.textContent = `⏹ ${finishedLabel}（「↻ もう一度」または「✕ カメラに戻る」）`;
+        theaterQueueBadge.textContent = `⏹ 再生終了（「↻ もう一度」で再再生）`;
         theaterNextBtn.style.display = "none";
       }
     });
@@ -1809,12 +1862,12 @@
       const favItems = videoCards
         .filter(c => c.favorite)
         .map(c => ({ cardId: c.id, mirror: false }));
-      startQueuePlayback(favItems, "★ お気に入り連続再生");
+      startQueuePlayback(favItems, "🔁 お気に入り連続");
     });
 
     playSelSeqBtn.addEventListener("click", () => {
       const validSelItems = selectedQueueItems.filter(it => videoCards.some(c => c.id === it.cardId));
-      startQueuePlayback(validSelItems, "▶ 選択順連続再生");
+      startQueuePlayback(validSelItems, "🔁 選択順連続");
     });
 
     closeTheaterBtn.addEventListener("click", returnToCameraMode);
