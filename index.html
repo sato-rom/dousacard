@@ -31,10 +31,11 @@
       z-index: 1;
     }
 
+    /* 起動オーバーレイ */
     #startOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.95);
+      background: rgba(2, 6, 23, 0.94);
       z-index: 9999;
       display: flex;
       flex-direction: column;
@@ -42,50 +43,53 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      gap: 16px;
+      gap: 18px;
     }
 
     #startArBtn {
-      padding: 18px 36px;
-      font-size: 1.15rem;
+      padding: 16px 38px;
+      font-size: 1.1rem;
       font-weight: bold;
       color: #fff;
       background: linear-gradient(135deg, #06b6d4, #3b82f6);
       border: none;
       border-radius: 50px;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
       cursor: pointer;
     }
 
+    /* 上部ミニステータス */
     .top-hud {
       position: fixed;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 20;
       pointer-events: none;
+      width: min(92vw, 440px);
     }
 
     .status-pill-bar {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 8px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 99px;
+      padding: 7px 14px;
       font-size: 0.78rem;
       text-align: center;
+      color: #e2e8f0;
     }
 
-    /* 追加カード用スキャンガイド枠 */
+    /* 自由カード用スキャン枠 */
     #scanGuideBox {
       position: fixed;
-      top: 34%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(64vw, 260px);
+      width: min(62vw, 250px);
       aspect-ratio: 3 / 4;
-      border: 2px dashed rgba(56, 189, 248, 0.75);
+      border: 2px dashed rgba(56, 189, 248, 0.65);
       border-radius: 16px;
       z-index: 10;
       pointer-events: none;
@@ -93,7 +97,6 @@
       align-items: flex-end;
       justify-content: center;
       padding-bottom: 8px;
-      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.22);
     }
 
     #scanGuideBox.visible {
@@ -101,22 +104,115 @@
     }
 
     #scanGuideLabel {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.85);
       color: #38bdf8;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: bold;
       padding: 4px 10px;
       border-radius: 99px;
     }
 
-    /* 画面いっぱいの動画再生シアター枠 */
+    /* 自由カード認識時のAR風フローティング動画枠（カメラ画面上に重ねる） */
+    #customArFloatingBox {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(72vw, 300px);
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      background: #000;
+      z-index: 15;
+      display: none;
+    }
+
+    #customArFloatingBox.visible {
+      display: block;
+    }
+
+    #customArFloatingVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* カード認識時に浮かび上がる「詳しく見る」アクションカード */
+    #arDetectedActionCard {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 420px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid #38bdf8;
+      border-radius: 18px;
+      padding: 12px 14px;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    #arDetectedActionCard.visible {
+      display: flex;
+    }
+
+    .detected-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .detected-btn-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .detail-open-btn {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quick-pill-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .quick-pill-btn.fav-active {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #0f172a;
+    }
+
+    /* 「詳しく見る」を押したときの全画面シアター枠 */
     #videoTheaterOverlay {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
       background: #000000;
-      z-index: 50;
+      z-index: 60;
       display: none;
       flex-direction: column;
       justify-content: center;
@@ -127,7 +223,7 @@
       display: flex;
     }
 
-    #mainVideoPlayer {
+    #theaterVideoPlayer {
       width: 100%;
       height: 100%;
       background: #000;
@@ -140,12 +236,12 @@
       left: 0;
       right: 0;
       padding: 12px 14px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5) 75%, transparent);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.45) 75%, transparent);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      z-index: 55;
+      z-index: 65;
     }
 
     .theater-actions {
@@ -161,7 +257,7 @@
       background: rgba(15, 23, 42, 0.85);
       color: #f8fafc;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
@@ -188,7 +284,7 @@
 
     .theater-bottom-bar {
       position: absolute;
-      bottom: 48px;
+      bottom: 46px;
       left: 0;
       right: 0;
       padding: 12px 16px;
@@ -197,7 +293,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      z-index: 55;
+      z-index: 65;
     }
 
     .playback-tools-row {
@@ -211,7 +307,7 @@
     .speed-control-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.4);
       padding: 4px 6px;
@@ -222,7 +318,7 @@
       border: none;
       background: transparent;
       color: #cbd5e1;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: bold;
       padding: 4px 9px;
       border-radius: 99px;
@@ -234,28 +330,28 @@
       color: #0f172a;
     }
 
-    /* 下部ドロワー */
+    /* 下部ドロワー（デフォルトはすっきり折りたたみ） */
     .bottom-panel {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 20px 20px 0 0;
       padding: 12px 14px 20px;
-      max-height: 54dvh;
+      max-height: 58dvh;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       transition: transform 0.25s ease;
     }
 
     .bottom-panel.collapsed {
-      transform: translateY(calc(100% - 50px));
+      transform: translateY(calc(100% - 54px));
     }
 
     .panel-handle-row {
@@ -264,18 +360,19 @@
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
+      min-height: 28px;
     }
 
-    .control-btn-grid {
+    .seq-play-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 8px;
     }
 
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 9px 8px;
+      padding: 10px 8px;
       font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
@@ -295,17 +392,6 @@
       color: #ffffff;
     }
 
-    .btn-next {
-      background: #1e293b;
-      color: #38bdf8;
-      border: 1px solid #38bdf8;
-    }
-
-    .btn-stop {
-      background: #ef4444;
-      color: #ffffff;
-    }
-
     .filter-row {
       display: flex;
       gap: 6px;
@@ -318,7 +404,7 @@
       border: 1px solid #334155;
       background: #0f172a;
       color: #94a3b8;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -330,12 +416,12 @@
     }
 
     .open-add-modal-btn {
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       border: none;
       background: #38bdf8;
       color: #0f172a;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
@@ -363,11 +449,6 @@
     .video-card-item.is-selected {
       border-color: #38bdf8;
       background: rgba(14, 116, 144, 0.22);
-    }
-
-    .video-card-item.is-playing {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.22);
     }
 
     .card-left-info {
@@ -404,8 +485,8 @@
     }
 
     .card-thumb {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 7px;
       object-fit: cover;
       background: #1e293b;
@@ -414,13 +495,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: bold;
       color: #94a3b8;
     }
 
     .card-title-text {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: bold;
       color: #f8fafc;
       white-space: nowrap;
@@ -503,13 +584,13 @@
     }
 
     .star-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #64748b;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -520,36 +601,31 @@
     }
 
     .play-one-btn {
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
       border: 1px solid #38bdf8;
       background: #1e293b;
       color: #38bdf8;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .edit-btn {
-      padding: 6px 7px;
+    .edit-btn, .del-btn {
+      padding: 5px 7px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #1e293b;
       color: #cbd5e1;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       cursor: pointer;
     }
 
     .del-btn {
-      padding: 6px 7px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
       color: #f87171;
-      font-size: 0.72rem;
-      cursor: pointer;
     }
 
+    /* モーダル */
     #addCardModal {
       position: fixed;
       inset: 0;
@@ -618,39 +694,57 @@
   <div id="startOverlay">
     <h2 style="font-size: 1.45rem; color: #38bdf8;">🎬 AR カード動画リーダー</h2>
     <p style="color: #94a3b8; font-size: 0.86rem; line-height: 1.6;">
-      実物カードをカメラにかざして動画を再生します。<br>
-      「そのままの動画」と「反転された動画」を両方選んで連続再生できます。
+      カードをかざすと<strong>カードの上にAR動画</strong>が浮かびます。<br>
+      速度調整や左右反転でじっくり見たいときは「🔍 詳しく見る」を押してください。
     </p>
-    <button id="startArBtn" type="button">▶ スタートする</button>
+    <button id="startArBtn" type="button">▶ カメラを起動する</button>
   </div>
 
-  <!-- 上部ステータスHUD -->
+  <!-- 上部ミニステータス -->
   <div class="top-hud">
     <div class="status-pill-bar">
-      <span id="scanStatusText" style="color: #38bdf8; font-weight: bold;">📷 カードをかざすと動画が流れます</span>
+      <span id="scanStatusText">📷 カードにカメラを向けてください</span>
     </div>
   </div>
 
-  <!-- 追加カード用スキャンガイド枠 -->
+  <!-- 自由カード用スキャンガイド枠 -->
   <div id="scanGuideBox">
     <span id="scanGuideLabel">追加カードはこの枠内に収めてかざす</span>
   </div>
 
-  <!-- 画面いっぱい 動画再生シアター枠 -->
+  <!-- 自由カード認識時のAR風フローティング動画枠 -->
+  <div id="customArFloatingBox">
+    <video id="customArFloatingVideo" playsinline webkit-playsinline loop muted></video>
+  </div>
+
+  <!-- カード認識時に下部に浮かぶ「詳しく見る」操作カード -->
+  <div id="arDetectedActionCard">
+    <div class="detected-header-row">
+      <span id="detectedCardTitle" style="font-size:0.92rem; font-weight:bold; color:#38bdf8;">🎯 カード認識中</span>
+      <button type="button" id="dismissDetectedBtn" style="background:none; border:none; color:#94a3b8; font-size:1rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="detected-btn-row">
+      <button type="button" id="openTheaterFromArBtn" class="detail-open-btn">🔍 詳しく見る</button>
+      <button type="button" id="arQuickFavBtn" class="quick-pill-btn">☆ お気に入り</button>
+      <button type="button" id="arQuickAddBtn" class="quick-pill-btn">＋ 連続に追加</button>
+    </div>
+  </div>
+
+  <!-- 「詳しく見る」を押したときの全画面シアター（速度・反転・連続再生） -->
   <div id="videoTheaterOverlay">
     <div class="theater-top-bar">
-      <span id="theaterQueueBadge" style="color: #38bdf8; font-weight: bold; font-size: 0.82rem;">▶ 再生中</span>
+      <span id="theaterQueueBadge" style="color: #38bdf8; font-weight: bold; font-size: 0.82rem;">▶ 詳細再生</span>
       <div class="theater-actions">
         <button type="button" id="theaterFavBtn" class="theater-pill-btn">☆ お気に入り</button>
-        <button type="button" id="theaterAddSelBtn" class="theater-pill-btn">＋ 連続再生に追加 (0)</button>
+        <button type="button" id="theaterAddSelBtn" class="theater-pill-btn">＋ 通常版を追加 (0)</button>
         <button type="button" id="replayVideoBtn" class="theater-pill-btn" style="background:#0ea5e9; border-color:#38bdf8; color:#0f172a;">↻ もう一度</button>
-        <button type="button" id="unmuteBtn" style="display:none; background:#f59e0b; color:#0f172a; border:none; border-radius:8px; padding:6px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">🔊 音声ON</button>
-        <button type="button" id="theaterNextBtn" style="display:none; background:#10b981; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">⏭ 次へ</button>
-        <button type="button" id="closeTheaterBtn" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:0.8rem; font-weight:bold; cursor:pointer;">✕ カメラに戻る</button>
+        <button type="button" id="unmuteBtn" style="display:none; background:#f59e0b; color:#0f172a; border:none; border-radius:8px; padding:7px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">🔊 音声ON</button>
+        <button type="button" id="theaterNextBtn" style="display:none; background:#10b981; color:#fff; border:none; border-radius:8px; padding:7px 10px; font-size:0.78rem; font-weight:bold; cursor:pointer;">⏭ 次へ</button>
+        <button type="button" id="closeTheaterBtn" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:0.8rem; font-weight:bold; cursor:pointer;">✕ カメラに戻る</button>
       </div>
     </div>
 
-    <video id="mainVideoPlayer" playsinline webkit-playsinline controls></video>
+    <video id="theaterVideoPlayer" playsinline webkit-playsinline controls></video>
 
     <div class="theater-bottom-bar">
       <div class="playback-tools-row">
@@ -667,7 +761,7 @@
     </div>
   </div>
 
-  <!-- A-Frame + MindAR カメラシーン -->
+  <!-- A-Frame + MindAR カメラシーン（カードの上にAR動画を表示） -->
   <div id="arSceneWrapper">
     <a-scene
       id="mindArScene"
@@ -677,7 +771,12 @@
       vr-mode-ui="enabled: false"
       device-orientation-permission-ui="enabled: false"
     >
+      <a-assets id="arVideoAssets">
+        <video id="arOverlayVideo" playsinline webkit-playsinline loop crossorigin="anonymous"></video>
+      </a-assets>
+
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
       <a-entity id="targetSlot0" mindar-image-target="targetIndex: 0"></a-entity>
       <a-entity id="targetSlot1" mindar-image-target="targetIndex: 1"></a-entity>
       <a-entity id="targetSlot2" mindar-image-target="targetIndex: 2"></a-entity>
@@ -711,24 +810,22 @@
     </a-scene>
   </div>
 
-  <!-- 下部操作パネル -->
-  <div class="bottom-panel" id="bottomPanel">
+  <!-- 下部ドロワー（最初は閉じて画面を広く確保） -->
+  <div class="bottom-panel collapsed" id="bottomPanel">
     <div class="panel-handle-row" id="panelToggleHeader">
-      <span style="font-size: 0.9rem; font-weight: bold; color: #38bdf8;">🎬 お気に入り・選択順・追加カード</span>
-      <span id="panelToggleHint" style="font-size: 0.74rem; color: #94a3b8;">▼ 折りたたむ</span>
+      <span style="font-size: 0.88rem; font-weight: bold; color: #38bdf8;">📋 お気に入り・選択リスト (<span id="headerSelCount">0</span>件)</span>
+      <span id="panelToggleHint" style="font-size: 0.75rem; color: #94a3b8;">▲ 開く</span>
     </div>
 
-    <div class="control-btn-grid">
+    <div class="seq-play-row">
       <button type="button" class="btn btn-fav-seq" id="playFavSeqBtn">★ お気に入り連続再生</button>
       <button type="button" class="btn btn-sel-seq" id="playSelSeqBtn">▶ 選択順で連続再生</button>
-      <button type="button" class="btn btn-next" id="nextVideoBtn">⏭ 次の動画へ</button>
-      <button type="button" class="btn btn-stop" id="stopVideoBtn">✕ カメラに戻る</button>
     </div>
 
     <div class="filter-row">
       <button type="button" class="filter-tab active" data-filter="fav">★ お気に入り (<span id="cntFav">0</span>)</button>
       <button type="button" class="filter-tab" data-filter="selected">☑ 選択中・順番 (<span id="cntSel">0</span>)</button>
-      <button type="button" class="open-add-modal-btn" id="openAddModalBtn">＋ 自由カード追加 (<span id="cntCustom">0</span>)</button>
+      <button type="button" class="open-add-modal-btn" id="openAddModalBtn">＋ 自由カード (<span id="cntCustom">0</span>)</button>
     </div>
 
     <div class="card-scroll-area" id="cardListContainer"></div>
@@ -785,36 +882,36 @@
     // ★ 30枚分の動画ファイル設定（targetIndex 0 〜 29 に順番に対応）
     // =========================================================
     const VIDEO_CONFIG = [
-      { title: "カード 1（S→Z）",            file: "./1_S→Z.mp4",            mirrorFile: ""                             }, // 1枚目 (targetIndex: 0)
-      { title: "カード 2（十字）",           file: "./2_十字.mp4",           mirrorFile: ""                             }, // 2枚目 (targetIndex: 1)
-      { title: "カード 3（手払う）",         file: "./3_手払う.mp4",         mirrorFile: ""                             }, // 3枚目 (targetIndex: 2)
-      { title: "カード 4（腕払う）",         file: "./4_腕払う.mp4",         mirrorFile: "./4_腕払う反転.mp4"           }, // 4枚目 (targetIndex: 3)
-      { title: "カード 5（足の開閉）",       file: "./5_足の開閉.mp4",       mirrorFile: ""                             }, // 5枚目 (targetIndex: 4)
-      { title: "カード 6（前に進む）",       file: "./6_前に進む.mp4",       mirrorFile: ""                             }, // 6枚目 (targetIndex: 5)
-      { title: "カード 7（波）",             file: "./7_波.mp4",             mirrorFile: ""                             }, // 7枚目 (targetIndex: 6)
-      { title: "カード 8（横移動）",         file: "./8_横移動.mp4",         mirrorFile: "./8_横移動反転.mp4"           }, // 8枚目 (targetIndex: 7)
-      { title: "カード 9（時計）",           file: "./9_時計.mp4",           mirrorFile: ""                             }, // 9枚目 (targetIndex: 8)
-      { title: "カード 10（チャールストン）", file: "./10_チャールストン.mp4", mirrorFile: "./10_チャールストン反転.mp4"  }, // 10枚目 (targetIndex: 9)
-      { title: "カード 11（約束）",          file: "./11_約束.mp4",          mirrorFile: ""                             }, // 11枚目 (targetIndex: 10)
-      { title: "カード 12（指す）",          file: "./12_指す.mp4",          mirrorFile: ""                             }, // 12枚目 (targetIndex: 11)
-      { title: "カード 13（手）",            file: "./13_手.mp4",            mirrorFile: ""                             }, // 13枚目 (targetIndex: 12)
-      { title: "カード 14（腕を横）",        file: "./14_腕を横.mp4",        mirrorFile: "./14_腕を横反転.mp4"          }, // 14枚目 (targetIndex: 13)
-      { title: "カード 15（フレーム）",      file: "./15_フレーム.mp4",      mirrorFile: "./15_フレーム反転.mp4"        }, // 15枚目 (targetIndex: 14)
-      { title: "カード 16（足を払う）",      file: "./16_足を払う.mp4",      mirrorFile: "./16_足を払う反転.mp4"        }, // 16枚目 (targetIndex: 15)
-      { title: "カード 17（足と肘を合わせる）", file: "./17_足と肘を合わせる.mp4", mirrorFile: "./17_足と肘を合わせる反転.mp4" }, // 17枚目 (targetIndex: 16)
-      { title: "カード 18（黄色B）",         file: "./18_黄色B.mp4",         mirrorFile: "./18_黄色B反転.mp4"           }, // 18枚目 (targetIndex: 17)
-      { title: "カード 19（黄色A）",         file: "./19_黄色A.mp4",         mirrorFile: "./19_黄色A反転.mp4"           }, // 19枚目 (targetIndex: 18)
-      { title: "カード 20（お尻を横に出す）", file: "./20_お尻を横に出す.mp4", mirrorFile: "./20_お尻を横に出す反転.mp4"  }, // 20枚目 (targetIndex: 19)
-      { title: "カード 21（丸）",            file: "./21_丸.mp4",            mirrorFile: "./21_丸反転.mp4"              }, // 21枚目 (targetIndex: 20)
-      { title: "カード 22 (いないいない)",    file: "./22_いないいない.mp4",   mirrorFile: ""                             }, // 22枚目 (targetIndex: 21)
-      { title: "カード 23（打つ）",          file: "./23_打つ.mp4",          mirrorFile: "./23_打つ反転.mp4"            }, // 23枚目 (targetIndex: 22)
-      { title: "カード 24（赤C）",           file: "./24_赤C.mp4",           mirrorFile: ""                             }, // 24枚目 (targetIndex: 23)
-      { title: "カード 25（自分を指す）",    file: "./25_自分を指す.mp4",    mirrorFile: ""                             }, // 25枚目 (targetIndex: 24)
-      { title: "カード 26 (片足を出す) ",   file: "./26_片足を出す.mp4",          mirrorFile: "./26_片足を出す反転.mp4"         }, // 26枚目 (targetIndex: 25)
-      { title: "カード 27（手を回す）",      file: "./27_手を回す.mp4",      mirrorFile: "./27_手を回す反転.mp4"        }, // 27枚目 (targetIndex: 26)
-      { title: "カード 28（円を描く）",      file: "./28_円を描く.mp4",      mirrorFile: "./28_円を描く反転.mp4"        }, // 28枚目 (targetIndex: 27)
-      { title: "カード 29（花）",            file: "./29_花.mp4",            mirrorFile: ""                             }, // 29枚目 (targetIndex: 28)
-      { title: "カード 30（赤A）",           file: "./30_赤A.mp4",           mirrorFile: "./30_赤A反転.mp4"             }  // 30枚目 (targetIndex: 29)
+      { title: "カード 1（S→Z）",              file: "./1_S→Z.mp4",              mirrorFile: ""                               }, // 1枚目 (targetIndex: 0)
+      { title: "カード 2（十字）",             file: "./2_十字.mp4",             mirrorFile: ""                               }, // 2枚目 (targetIndex: 1)
+      { title: "カード 3（手払う）",           file: "./3_手払う.mp4",           mirrorFile: ""                               }, // 3枚目 (targetIndex: 2)
+      { title: "カード 4（腕払う）",           file: "./4_腕払う.mp4",           mirrorFile: "./4_腕払う反転.mp4"             }, // 4枚目 (targetIndex: 3)
+      { title: "カード 5（足の開閉）",         file: "./5_足の開閉.mp4",         mirrorFile: ""                               }, // 5枚目 (targetIndex: 4)
+      { title: "カード 6（前に進む）",         file: "./6_前に進む.mp4",         mirrorFile: ""                               }, // 6枚目 (targetIndex: 5)
+      { title: "カード 7（波）",               file: "./7_波.mp4",               mirrorFile: ""                               }, // 7枚目 (targetIndex: 6)
+      { title: "カード 8（横移動）",           file: "./8_横移動.mp4",           mirrorFile: "./8_横移動反転.mp4"             }, // 8枚目 (targetIndex: 7)
+      { title: "カード 9（時計）",             file: "./9_時計.mp4",             mirrorFile: ""                               }, // 9枚目 (targetIndex: 8)
+      { title: "カード 10（チャールストン）",   file: "./10_チャールストン.mp4",   mirrorFile: "./10_チャールストン反転.mp4"    }, // 10枚目 (targetIndex: 9)
+      { title: "カード 11（約束）",            file: "./11_約束.mp4",            mirrorFile: ""                               }, // 11枚目 (targetIndex: 10)
+      { title: "カード 12（指す）",            file: "./12_指す.mp4",            mirrorFile: ""                               }, // 12枚目 (targetIndex: 11)
+      { title: "カード 13（手）",              file: "./13_手.mp4",              mirrorFile: ""                               }, // 13枚目 (targetIndex: 12)
+      { title: "カード 14（腕を横）",          file: "./14_腕を横.mp4",          mirrorFile: "./14_腕を横反転.mp4"            }, // 14枚目 (targetIndex: 13)
+      { title: "カード 15（フレーム）",        file: "./15_フレーム.mp4",        mirrorFile: "./15_フレーム反転.mp4"          }, // 15枚目 (targetIndex: 14)
+      { title: "カード 16（足を払う）",        file: "./16_足を払う.mp4",        mirrorFile: "./16_足を払う反転.mp4"          }, // 16枚目 (targetIndex: 15)
+      { title: "カード 17（足と肘を合わせる）", file: "./17_足と肘を合わせる.mp4", mirrorFile: "./17_足と肘を合わせる反転.mp4"   }, // 17枚目 (targetIndex: 16)
+      { title: "カード 18（黄色B）",           file: "./18_黄色B.mp4",           mirrorFile: "./18_黄色B反転.mp4"             }, // 18枚目 (targetIndex: 17)
+      { title: "カード 19（黄色A）",           file: "./19_黄色A.mp4",           mirrorFile: "./19_黄色A反転.mp4"             }, // 19枚目 (targetIndex: 18)
+      { title: "カード 20（お尻を横に出す）",   file: "./20_お尻を横に出す.mp4",   mirrorFile: "./20_お尻を横に出す反転.mp4"    }, // 20枚目 (targetIndex: 19)
+      { title: "カード 21（丸）",              file: "./21_丸.mp4",              mirrorFile: "./21_丸反転.mp4"                }, // 21枚目 (targetIndex: 20)
+      { title: "カード 22（いないいない）",    file: "./いないいない.mp4",       mirrorFile: ""                               }, // 22枚目 (targetIndex: 21)
+      { title: "カード 23（打つ）",            file: "./23_打つ.mp4",            mirrorFile: "./23_打つ反転.mp4"              }, // 23枚目 (targetIndex: 22)
+      { title: "カード 24（赤C）",             file: "./24_赤C.mp4",             mirrorFile: ""                               }, // 24枚目 (targetIndex: 23)
+      { title: "カード 25（自分を指す）",      file: "./25_自分を指す.mp4",      mirrorFile: ""                               }, // 25枚目 (targetIndex: 24)
+      { title: "カード 26（片足を出す）",      file: "./片足を出す.mp4",         mirrorFile: "./片足を出す反転.mp4"           }, // 26枚目 (targetIndex: 25)
+      { title: "カード 27（手を回す）",        file: "./27_手を回す.mp4",        mirrorFile: "./27_手を回す反転.mp4"          }, // 27枚目 (targetIndex: 26)
+      { title: "カード 28（円を描く）",        file: "./28_円を描く.mp4",        mirrorFile: "./28_円を描く反転.mp4"          }, // 28枚目 (targetIndex: 27)
+      { title: "カード 29（花）",              file: "./29_花.mp4",              mirrorFile: ""                               }, // 29枚目 (targetIndex: 28)
+      { title: "カード 30（赤A）",             file: "./30_赤A.mp4",             mirrorFile: "./30_赤A反転.mp4"               }  // 30枚目 (targetIndex: 29)
     ];
 
     const DEFAULT_VIDEO_CARDS = VIDEO_CONFIG.map((cfg, i) => ({
@@ -831,12 +928,23 @@
     const startOverlay = document.getElementById("startOverlay");
     const startArBtn = document.getElementById("startArBtn");
     const mindArScene = document.getElementById("mindArScene");
+    const arOverlayVideo = document.getElementById("arOverlayVideo");
     const scanStatusText = document.getElementById("scanStatusText");
     const scanGuideBox = document.getElementById("scanGuideBox");
     const scanGuideLabel = document.getElementById("scanGuideLabel");
 
+    const customArFloatingBox = document.getElementById("customArFloatingBox");
+    const customArFloatingVideo = document.getElementById("customArFloatingVideo");
+
+    const arDetectedActionCard = document.getElementById("arDetectedActionCard");
+    const detectedCardTitle = document.getElementById("detectedCardTitle");
+    const dismissDetectedBtn = document.getElementById("dismissDetectedBtn");
+    const openTheaterFromArBtn = document.getElementById("openTheaterFromArBtn");
+    const arQuickFavBtn = document.getElementById("arQuickFavBtn");
+    const arQuickAddBtn = document.getElementById("arQuickAddBtn");
+
     const videoTheaterOverlay = document.getElementById("videoTheaterOverlay");
-    const mainVideoPlayer = document.getElementById("mainVideoPlayer");
+    const theaterVideoPlayer = document.getElementById("theaterVideoPlayer");
     const theaterQueueBadge = document.getElementById("theaterQueueBadge");
     const theaterVideoTitle = document.getElementById("theaterVideoTitle");
     const theaterFavBtn = document.getElementById("theaterFavBtn");
@@ -851,11 +959,10 @@
     const bottomPanel = document.getElementById("bottomPanel");
     const panelToggleHeader = document.getElementById("panelToggleHeader");
     const panelToggleHint = document.getElementById("panelToggleHint");
+    const headerSelCount = document.getElementById("headerSelCount");
 
     const playFavSeqBtn = document.getElementById("playFavSeqBtn");
     const playSelSeqBtn = document.getElementById("playSelSeqBtn");
-    const nextVideoBtn = document.getElementById("nextVideoBtn");
-    const stopVideoBtn = document.getElementById("stopVideoBtn");
 
     const filterTabs = document.querySelectorAll(".filter-tab");
     const cntFav = document.getElementById("cntFav");
@@ -878,15 +985,19 @@
     const saveNewCardBtn = document.getElementById("saveNewCardBtn");
 
     let videoCards = [];
-    // 各要素は { cardId: string, mirror: boolean } の形式（「そのままの動画」と「反転された動画」を両方追加・順序指定可能）
-    let selectedQueueItems = [];
+    let selectedQueueItems = []; // { cardId: string, mirror: boolean }[]
     let activeFilter = "fav";
     let editingCardId = null;
 
-    let playQueue = []; // { cardId: string, mirror: boolean }[]
+    // AR空間上に現在表示・認識中のカードID
+    let activeArCardId = null;
+    let arPlaneEntities = new Map();
+
+    // シアター（「詳しく見る」押下時）の再生状態
+    let playQueue = [];
     let queuePos = -1;
     let queueLabel = "";
-    let currentPlayingId = null;
+    let theaterPlayingId = null;
     let currentPlaybackSpeed = 1;
     let isVideoMirrored = false;
     let activeObjectUrls = new Map();
@@ -898,50 +1009,176 @@
     }
 
     // =========================================================
-    // 1. MindAR（元々の30枚ターゲット）確実起動＆ターゲット検知
+    // 1. MindAR（カードの上にAR動画を重畳表示）
     // =========================================================
     async function verifyTargetsMindExists() {
       try {
         const res = await fetch("./targets.mind", { method: "HEAD" });
         if (!res.ok) {
-          scanStatusText.textContent = "⚠️ targets.mind が見つかりません（同じフォルダに配置してください）";
+          scanStatusText.textContent = "⚠️ targets.mind が見つかりません";
           return false;
         }
         return true;
       } catch (e) {
-        scanStatusText.textContent = "⚠️ targets.mind を読み込めません（ローカルサーバーで開いてください）";
+        scanStatusText.textContent = "⚠️ ローカルサーバー経由で開いてください";
         return false;
       }
+    }
+
+    function fitArPlaneToVideoAspect(planeEl) {
+      const vw = arOverlayVideo.videoWidth;
+      const vh = arOverlayVideo.videoHeight;
+      if (!vw || !vh || !planeEl) return;
+      const ratio = vh / vw;
+      planeEl.setAttribute("width", "1");
+      planeEl.setAttribute("height", String(ratio));
+    }
+
+    arOverlayVideo.addEventListener("loadedmetadata", () => {
+      arPlaneEntities.forEach(plane => fitArPlaneToVideoAspect(plane));
+    });
+
+    async function showArVideoOnTarget(card, targetIndex) {
+      const slotEl = document.getElementById(`targetSlot${targetIndex}`);
+      if (!slotEl) return;
+
+      // 他のスロットのAR平面を非表示にする
+      arPlaneEntities.forEach((plane, idx) => {
+        plane.setAttribute("visible", idx === targetIndex ? "true" : "false");
+      });
+
+      const planeEl = arPlaneEntities.get(targetIndex);
+      if (planeEl) {
+        planeEl.setAttribute("visible", "true");
+      }
+
+      const srcUrl = await resolveCardVideoSrc(card, false);
+      if (arOverlayVideo.src !== srcUrl) {
+        arOverlayVideo.src = srcUrl;
+      }
+      arOverlayVideo.muted = false;
+      arOverlayVideo.play().catch(() => {
+        arOverlayVideo.muted = true;
+        arOverlayVideo.play().catch(() => {});
+      });
+
+      activeArCardId = card.id;
+      customArFloatingBox.classList.remove("visible");
+      customArFloatingVideo.pause();
+      updateArActionCardUI();
+    }
+
+    function hideAllArOverlays() {
+      arOverlayVideo.pause();
+      arPlaneEntities.forEach(plane => plane.setAttribute("visible", "false"));
+      customArFloatingBox.classList.remove("visible");
+      customArFloatingVideo.pause();
+      arDetectedActionCard.classList.remove("visible");
+      activeArCardId = null;
+      scanStatusText.textContent = mindArReady
+        ? "📷 カードにカメラを向けてください"
+        : "📷 カードをかざすとAR動画が表示されます";
     }
 
     function bindMindArTargetEvents() {
       mindArScene.addEventListener("arReady", () => {
         mindArReady = true;
-        scanStatusText.textContent = "📷 AR準備完了！カードをかざすと動画が流れます";
+        scanStatusText.textContent = "📷 AR準備完了！カードにカメラを向けてください";
       });
 
-      mindArScene.addEventListener("arError", (e) => {
-        console.error("MindAR Error:", e);
-        scanStatusText.textContent = "⚠️ MindAR初期化エラー（targets.mind が壊れているか未配置です）";
+      mindArScene.addEventListener("arError", () => {
+        scanStatusText.textContent = "⚠️ MindAR初期化エラー（targets.mind を確認してください）";
       });
 
       for (let i = 0; i < VIDEO_CONFIG.length; i++) {
         const slotEl = document.getElementById(`targetSlot${i}`);
         if (!slotEl) continue;
 
+        // カードの上に重なるAR動画プレーンを生成
+        const arPlane = document.createElement("a-video");
+        arPlane.setAttribute("src", "#arOverlayVideo");
+        arPlane.setAttribute("position", "0 0 0.02");
+        arPlane.setAttribute("width", "1");
+        arPlane.setAttribute("height", "1.33");
+        arPlane.setAttribute("visible", "false");
+        slotEl.appendChild(arPlane);
+        arPlaneEntities.set(i, arPlane);
+
         slotEl.addEventListener("targetFound", () => {
+          // シアター（「詳しく見る」）を開いている最中は邪魔しない
+          if (theaterPlayingId) return;
+
           const card = videoCards.find(c => c.type !== "custom" && Number(c.targetIndex) === i);
           if (!card) return;
-          scanStatusText.textContent = `🎯 ${card.title} を認識！`;
 
-          if (currentPlayingId !== card.id) {
-            playQueue = [];
-            queuePos = -1;
-            playVideoByCardId(card.id, false, false);
+          scanStatusText.textContent = `🎯 AR表示中: ${card.title}`;
+          showArVideoOnTarget(card, i);
+        });
+
+        slotEl.addEventListener("targetLost", () => {
+          if (theaterPlayingId) return;
+          const card = videoCards.find(c => c.type !== "custom" && Number(c.targetIndex) === i);
+          if (card && activeArCardId === card.id) {
+            arOverlayVideo.pause();
+            const plane = arPlaneEntities.get(i);
+            if (plane) plane.setAttribute("visible", "false");
+            scanStatusText.textContent = `📷 カードをかざすとAR再開（直前: ${card.title}）`;
           }
         });
       }
     }
+
+    // =========================================================
+    // カード認識時のフローティング「🔍 詳しく見る」バー更新
+    // =========================================================
+    function updateArActionCardUI() {
+      if (!activeArCardId || theaterPlayingId) {
+        arDetectedActionCard.classList.remove("visible");
+        return;
+      }
+      const card = videoCards.find(c => c.id === activeArCardId);
+      if (!card) return;
+
+      arDetectedActionCard.classList.add("visible");
+      detectedCardTitle.textContent = `🎯 ${card.title}`;
+
+      arQuickFavBtn.textContent = card.favorite ? "★ お気に入り済" : "☆ お気に入り";
+      arQuickFavBtn.classList.toggle("fav-active", !!card.favorite);
+
+      const selCount = selectedQueueItems.filter(it => it.cardId === card.id).length;
+      arQuickAddBtn.textContent = selCount > 0 ? `＋ 追加済(${selCount})` : "＋ 連続に追加";
+    }
+
+    openTheaterFromArBtn.addEventListener("click", () => {
+      if (!activeArCardId) return;
+      const targetId = activeArCardId;
+      // AR上の動画は一時停止して詳細シアターを開く
+      arOverlayVideo.pause();
+      customArFloatingVideo.pause();
+      customArFloatingBox.classList.remove("visible");
+      arDetectedActionCard.classList.remove("visible");
+
+      playQueue = [];
+      queuePos = -1;
+      openTheaterByCardId(targetId, false, false);
+    });
+
+    arQuickFavBtn.addEventListener("click", () => {
+      if (!activeArCardId) return;
+      const card = videoCards.find(c => c.id === activeArCardId);
+      if (!card) return;
+      card.favorite = !card.favorite;
+      saveCards();
+    });
+
+    arQuickAddBtn.addEventListener("click", () => {
+      if (!activeArCardId) return;
+      appendItemToSelectedOrder(activeArCardId, false);
+    });
+
+    dismissDetectedBtn.addEventListener("click", () => {
+      hideAllArOverlays();
+    });
 
     // =========================================================
     // IndexedDB（自由カード画像・ローカル動画の永続保存）
@@ -991,7 +1228,7 @@
     }
 
     // =========================================================
-    // 2. 自由カード認識エンジン（色分布＋輪郭方向ヒストグラム）
+    // 2. 自由カード認識エンジン（カードの上にAR風フローティング動画表示）
     // =========================================================
     const customCardPatterns = [];
     const scanCanvas = document.createElement("canvas");
@@ -1000,7 +1237,7 @@
     function findActiveCameraVideo() {
       const videos = Array.from(document.querySelectorAll("video"));
       for (const v of videos) {
-        if (v.id === "mainVideoPlayer") continue;
+        if (v.id === "theaterVideoPlayer" || v.id === "arOverlayVideo" || v.id === "customArFloatingVideo") continue;
         if (v.srcObject && v.readyState >= 2 && v.videoWidth > 0) {
           return v;
         }
@@ -1107,11 +1344,29 @@
     let matchStreakCount = 0;
 
     function updateScanGuideVisibility() {
-      if (customCardPatterns.length > 0 && currentPlayingId === null) {
+      if (customCardPatterns.length > 0 && !theaterPlayingId && !customArFloatingBox.classList.contains("visible")) {
         scanGuideBox.classList.add("visible");
       } else {
         scanGuideBox.classList.remove("visible");
       }
+    }
+
+    async function showCustomCardArOverlay(card) {
+      const srcUrl = await resolveCardVideoSrc(card, false);
+      if (customArFloatingVideo.src !== srcUrl) {
+        customArFloatingVideo.src = srcUrl;
+      }
+      customArFloatingVideo.muted = false;
+      customArFloatingVideo.play().catch(() => {
+        customArFloatingVideo.muted = true;
+        customArFloatingVideo.play().catch(() => {});
+      });
+
+      customArFloatingBox.classList.add("visible");
+      scanGuideBox.classList.remove("visible");
+      activeArCardId = card.id;
+      scanStatusText.textContent = `🎯 AR表示中: ${card.title}`;
+      updateArActionCardUI();
     }
 
     function startCustomCardScanner() {
@@ -1119,7 +1374,7 @@
 
       customScanTimer = setInterval(() => {
         updateScanGuideVisibility();
-        if (customCardPatterns.length === 0 || currentPlayingId !== null) return;
+        if (customCardPatterns.length === 0 || theaterPlayingId) return;
 
         const camVideo = findActiveCameraVideo();
         if (!camVideo) return;
@@ -1180,16 +1435,20 @@
 
           if (matchStreakCount >= 2) {
             matchStreakCount = 0;
-            if (currentPlayingId !== bestCardId) {
-              playQueue = [];
-              queuePos = -1;
-              playVideoByCardId(bestCardId, false, false);
+            const card = videoCards.find(c => c.id === bestCardId);
+            if (card && activeArCardId !== card.id) {
+              showCustomCardArOverlay(card);
             }
           }
         } else {
           matchStreakCount = 0;
+          if (customArFloatingBox.classList.contains("visible") && bestScore < 0.65) {
+            customArFloatingBox.classList.remove("visible");
+            customArFloatingVideo.pause();
+            updateScanGuideVisibility();
+          }
         }
-      }, 260);
+      }, 280);
     }
 
     // =========================================================
@@ -1283,8 +1542,8 @@
     }
 
     async function loadCardsFromLocal() {
-      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v7") || "null");
-      const savedOrder = JSON.parse(localStorage.getItem("ar_video_selected_order_v7") || "[]");
+      const saved = JSON.parse(localStorage.getItem("ar_video_cards_30_v8") || "null");
+      const savedOrder = JSON.parse(localStorage.getItem("ar_video_selected_order_v8") || "[]");
 
       if (Array.isArray(saved) && saved.length > 0) {
         videoCards = saved.map(card => {
@@ -1315,8 +1574,9 @@
 
     function saveCards() {
       const clean = videoCards.map(({ _previewUrl, ...rest }) => rest);
-      localStorage.setItem("ar_video_cards_30_v7", JSON.stringify(clean));
-      localStorage.setItem("ar_video_selected_order_v7", JSON.stringify(selectedQueueItems));
+      localStorage.setItem("ar_video_cards_30_v8", JSON.stringify(clean));
+      localStorage.setItem("ar_video_selected_order_v8", JSON.stringify(selectedQueueItems));
+      updateArActionCardUI();
       updateTheaterOverlayState();
       renderCardList();
     }
@@ -1329,11 +1589,11 @@
     }
 
     // =========================================================
-    // 動画再生・連続再生・反転用別動画ファイル切り替え・速度調整
+    // 3. 「詳しく見る」詳細シアター再生（速度変更・左右反転・連続再生）
     // =========================================================
     function updateTheaterOverlayState() {
-      if (!currentPlayingId) return;
-      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!theaterPlayingId) return;
+      const card = videoCards.find(c => c.id === theaterPlayingId);
       if (!card) return;
 
       const canMirror = hasMirrorVideo(card);
@@ -1359,42 +1619,41 @@
       theaterVideoTitle.textContent = `${mirrorBadge}${card.favorite ? "★ " : ""}${card.title}`;
     }
 
-    // 再生中に「⇄ 左右反転」を押したとき、再生秒数と速度を保ったまま反転用動画ファイルへ切り替える
     mirrorToggleBtn.addEventListener("click", async () => {
-      if (!currentPlayingId) return;
-      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!theaterPlayingId) return;
+      const card = videoCards.find(c => c.id === theaterPlayingId);
       if (!card || !hasMirrorVideo(card)) return;
 
       isVideoMirrored = !isVideoMirrored;
       updateTheaterOverlayState();
 
-      const resumeTime = mainVideoPlayer.currentTime || 0;
-      const wasPaused = mainVideoPlayer.paused;
+      const resumeTime = theaterVideoPlayer.currentTime || 0;
+      const wasPaused = theaterVideoPlayer.paused;
       const nextSrc = await resolveCardVideoSrc(card, isVideoMirrored);
 
-      mainVideoPlayer.src = nextSrc;
-      mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+      theaterVideoPlayer.src = nextSrc;
+      theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
 
       const applyResume = () => {
-        if (resumeTime > 0 && isFinite(mainVideoPlayer.duration)) {
-          mainVideoPlayer.currentTime = Math.min(resumeTime, mainVideoPlayer.duration);
+        if (resumeTime > 0 && isFinite(theaterVideoPlayer.duration)) {
+          theaterVideoPlayer.currentTime = Math.min(resumeTime, theaterVideoPlayer.duration);
         }
-        mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+        theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
         if (!wasPaused) {
-          mainVideoPlayer.play().catch(() => {});
+          theaterVideoPlayer.play().catch(() => {});
         }
       };
 
-      if (mainVideoPlayer.readyState >= 1) {
+      if (theaterVideoPlayer.readyState >= 1) {
         applyResume();
       } else {
-        mainVideoPlayer.addEventListener("loadedmetadata", applyResume, { once: true });
+        theaterVideoPlayer.addEventListener("loadedmetadata", applyResume, { once: true });
       }
     });
 
     function applyPlaybackSpeed(speed) {
       currentPlaybackSpeed = speed;
-      mainVideoPlayer.playbackRate = speed;
+      theaterVideoPlayer.playbackRate = speed;
       speedBtns.forEach(btn => {
         btn.classList.toggle("active", Number(btn.dataset.speed) === speed);
       });
@@ -1408,37 +1667,32 @@
     });
 
     theaterFavBtn.addEventListener("click", () => {
-      if (!currentPlayingId) return;
-      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!theaterPlayingId) return;
+      const card = videoCards.find(c => c.id === theaterPlayingId);
       if (!card) return;
       card.favorite = !card.favorite;
       saveCards();
     });
 
-    // 現在表示している状態（通常 or 反転）のまま連続再生リストに追加
     theaterAddSelBtn.addEventListener("click", () => {
-      if (!currentPlayingId) return;
-      const card = videoCards.find(c => c.id === currentPlayingId);
+      if (!theaterPlayingId) return;
+      const card = videoCards.find(c => c.id === theaterPlayingId);
       const useMirrorNow = Boolean(card && hasMirrorVideo(card) && isVideoMirrored);
-      appendItemToSelectedOrder(currentPlayingId, useMirrorNow);
+      appendItemToSelectedOrder(theaterPlayingId, useMirrorNow);
     });
 
     replayVideoBtn.addEventListener("click", () => {
-      if (!currentPlayingId) return;
-      mainVideoPlayer.currentTime = 0;
-      mainVideoPlayer.playbackRate = currentPlaybackSpeed;
-      mainVideoPlayer.play().catch(() => {});
-      const card = videoCards.find(c => c.id === currentPlayingId);
-      if (card) {
-        theaterQueueBadge.textContent = `▶ 再生中`;
-        scanStatusText.textContent = `🎬 再生中: ${card.title}`;
-      }
+      if (!theaterPlayingId) return;
+      theaterVideoPlayer.currentTime = 0;
+      theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
+      theaterVideoPlayer.play().catch(() => {});
+      theaterQueueBadge.textContent = `▶ 詳細再生中`;
     });
 
     function returnToCameraMode() {
-      mainVideoPlayer.pause();
-      mainVideoPlayer.removeAttribute("src");
-      mainVideoPlayer.load();
+      theaterVideoPlayer.pause();
+      theaterVideoPlayer.removeAttribute("src");
+      theaterVideoPlayer.load();
       videoTheaterOverlay.classList.remove("active");
       unmuteBtn.style.display = "none";
       theaterNextBtn.style.display = "none";
@@ -1446,15 +1700,17 @@
       playQueue = [];
       queuePos = -1;
       queueLabel = "";
-      currentPlayingId = null;
+      theaterPlayingId = null;
+
       scanStatusText.textContent = mindArReady
-        ? "📷 AR準備完了！カードをかざすと動画が流れます"
-        : "📷 カードをかざすと動画が流れます";
+        ? "📷 カードにカメラを向けてください"
+        : "📷 カードをかざすとAR動画が表示されます";
+      updateArActionCardUI();
       updateScanGuideVisibility();
       renderCardList();
     }
 
-    async function playVideoByCardId(cardId, fromQueue = false, forceMirror = null) {
+    async function openTheaterByCardId(cardId, fromQueue = false, forceMirror = null) {
       const card = videoCards.find(c => c.id === cardId);
       if (!card) {
         returnToCameraMode();
@@ -1465,8 +1721,13 @@
         isVideoMirrored = Boolean(forceMirror && hasMirrorVideo(card));
       }
 
-      currentPlayingId = card.id;
+      theaterPlayingId = card.id;
+      arOverlayVideo.pause();
+      customArFloatingVideo.pause();
+      customArFloatingBox.classList.remove("visible");
+      arDetectedActionCard.classList.remove("visible");
       updateScanGuideVisibility();
+
       videoTheaterOverlay.classList.add("active");
       unmuteBtn.style.display = "none";
 
@@ -1476,30 +1737,29 @@
       const useMirrorNow = Boolean(isVideoMirrored && hasMirrorVideo(card));
       const srcUrl = await resolveCardVideoSrc(card, useMirrorNow);
 
-      mainVideoPlayer.muted = false;
-      mainVideoPlayer.src = srcUrl;
-      mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+      theaterVideoPlayer.muted = false;
+      theaterVideoPlayer.src = srcUrl;
+      theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
 
       if (fromQueue && playQueue.length > 0) {
         theaterQueueBadge.textContent = `${queueLabel}（${queuePos + 1}/${playQueue.length}）`;
       } else {
-        theaterQueueBadge.textContent = `▶ 再生中`;
+        theaterQueueBadge.textContent = `▶ 詳細再生中`;
       }
       updateTheaterOverlayState();
-      scanStatusText.textContent = `🎬 再生中: ${card.title}${useMirrorNow ? "（反転）" : ""}`;
 
       try {
-        await mainVideoPlayer.play();
-        mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+        await theaterVideoPlayer.play();
+        theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
       } catch (err) {
-        mainVideoPlayer.muted = true;
+        theaterVideoPlayer.muted = true;
         unmuteBtn.style.display = "inline-block";
         try {
-          await mainVideoPlayer.play();
-          mainVideoPlayer.playbackRate = currentPlaybackSpeed;
+          await theaterVideoPlayer.play();
+          theaterVideoPlayer.playbackRate = currentPlaybackSpeed;
         } catch (err2) {
           const missingTarget = useMirrorNow ? card.mirrorVideoUrl : card.videoUrl;
-          theaterVideoTitle.textContent = `❌ 動画ファイルが見つかりません: ${missingTarget || card.title}`;
+          theaterVideoTitle.textContent = `❌ 動画が見つかりません: ${missingTarget || card.title}`;
         }
       }
 
@@ -1507,8 +1767,8 @@
     }
 
     unmuteBtn.addEventListener("click", () => {
-      mainVideoPlayer.muted = false;
-      mainVideoPlayer.play().catch(() => {});
+      theaterVideoPlayer.muted = false;
+      theaterVideoPlayer.play().catch(() => {});
       unmuteBtn.style.display = "none";
     });
 
@@ -1516,15 +1776,15 @@
       if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
         queuePos++;
         const nextItem = playQueue[queuePos];
-        playVideoByCardId(nextItem.cardId, true, nextItem.mirror);
+        openTheaterByCardId(nextItem.cardId, true, nextItem.mirror);
       }
     });
 
-    mainVideoPlayer.addEventListener("ended", () => {
+    theaterVideoPlayer.addEventListener("ended", () => {
       if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
         queuePos++;
         const nextItem = playQueue[queuePos];
-        playVideoByCardId(nextItem.cardId, true, nextItem.mirror);
+        openTheaterByCardId(nextItem.cardId, true, nextItem.mirror);
       } else {
         const finishedLabel = queueLabel ? `${queueLabel} 完了` : "再生終了";
         theaterQueueBadge.textContent = `⏹ ${finishedLabel}（「↻ もう一度」または「✕ カメラに戻る」）`;
@@ -1535,14 +1795,14 @@
     function startQueuePlayback(items, label) {
       if (!items || items.length === 0) {
         scanStatusText.textContent = label.includes("お気に入り")
-          ? "⚠️ カード再生中に「☆ お気に入り」を押して登録してください"
-          : "⚠️ カード再生中に「＋ 通常版を追加 / 反転版を追加」を押して登録してください";
+          ? "⚠️ カードをかざして「☆ お気に入り」を押してください"
+          : "⚠️ カードをかざして「＋ 連続に追加」を押してください";
         return;
       }
       playQueue = items.map(it => ({ ...it }));
       queuePos = 0;
       queueLabel = label;
-      playVideoByCardId(playQueue[0].cardId, true, playQueue[0].mirror);
+      openTheaterByCardId(playQueue[0].cardId, true, playQueue[0].mirror);
     }
 
     playFavSeqBtn.addEventListener("click", () => {
@@ -1557,17 +1817,6 @@
       startQueuePlayback(validSelItems, "▶ 選択順連続再生");
     });
 
-    nextVideoBtn.addEventListener("click", () => {
-      if (playQueue.length > 0 && queuePos + 1 < playQueue.length) {
-        queuePos++;
-        const nextItem = playQueue[queuePos];
-        playVideoByCardId(nextItem.cardId, true, nextItem.mirror);
-      } else if (currentPlayingId) {
-        returnToCameraMode();
-      }
-    });
-
-    stopVideoBtn.addEventListener("click", returnToCameraMode);
     closeTheaterBtn.addEventListener("click", returnToCameraMode);
 
     // =========================================================
@@ -1719,11 +1968,11 @@
       await hydrateCustomMedia();
       saveCards();
       addCardModal.classList.remove("open");
-      scanStatusText.textContent = `✅「${title}」を登録しました（枠にかざして再生）`;
+      scanStatusText.textContent = `✅「${title}」を登録しました（枠にかざしてAR表示）`;
     });
 
     // =========================================================
-    // カード一覧描画（お気に入り / 選択中＋順番並び替え・通常/反転選択対応）
+    // カード一覧描画（お気に入り / 選択中＋順番並び替え）
     // =========================================================
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1751,6 +2000,7 @@
 
       cntFav.textContent = favCards.length;
       cntSel.textContent = selectedQueueItems.length;
+      headerSelCount.textContent = selectedQueueItems.length;
       cntCustom.textContent = customCards.length;
 
       cardListContainer.innerHTML = "";
@@ -1766,19 +2016,16 @@
         });
 
         if (favAndCustom.length === 0) {
-          cardListContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:14px 8px; line-height:1.5;">実物カードをカメラにかざして動画を再生し、「☆ お気に入り」を押すとここに表示されます。</div>`;
+          cardListContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.76rem; padding:14px 8px; line-height:1.5;">カードにカメラを向けて「☆ お気に入り」を押すとここに並びます。</div>`;
           return;
         }
 
         favAndCustom.forEach(card => {
           const selCount = selectedQueueItems.filter(it => it.cardId === card.id).length;
-          const isPlay = currentPlayingId === card.id;
           const canMirror = hasMirrorVideo(card);
 
           const row = document.createElement("div");
-          row.className = "video-card-item"
-            + (selCount > 0 ? " is-selected" : "")
-            + (isPlay ? " is-playing" : "");
+          row.className = "video-card-item" + (selCount > 0 ? " is-selected" : "");
 
           const left = document.createElement("div");
           left.className = "card-left-info";
@@ -1787,9 +2034,8 @@
             ? `<img src="${card._previewUrl}" class="card-thumb" alt="card" />`
             : `<div class="card-thumb">#${(card.targetIndex ?? 0) + 1}</div>`;
 
-          const countBadge = selCount > 0 ? `<span class="count-pill">${selCount}件選択</span>` : "";
-          const mirrorTag = canMirror ? " ・ 反転あり" : "";
-          const badgeText = (card.type === "custom" ? "自由カード" : `AR #${card.targetIndex + 1}`) + mirrorTag;
+          const countBadge = selCount > 0 ? `<span class="count-pill">${selCount}件</span>` : "";
+          const badgeText = card.type === "custom" ? "自由カード" : `AR #${card.targetIndex + 1}`;
 
           left.innerHTML = `
             ${thumbHtml}
@@ -1803,25 +2049,19 @@
           const right = document.createElement("div");
           right.className = "card-right-btns";
 
-          // 通常版を連続再生に追加
           const addNormalBtn = document.createElement("button");
           addNormalBtn.type = "button";
           addNormalBtn.className = "add-queue-btn";
           addNormalBtn.textContent = "＋通常";
-          addNormalBtn.addEventListener("click", () => {
-            appendItemToSelectedOrder(card.id, false);
-          });
+          addNormalBtn.addEventListener("click", () => appendItemToSelectedOrder(card.id, false));
           right.appendChild(addNormalBtn);
 
-          // 反転版があるカードは「＋反転」ボタンも表示
           if (canMirror) {
             const addMirrorBtn = document.createElement("button");
             addMirrorBtn.type = "button";
             addMirrorBtn.className = "add-mirror-queue-btn";
             addMirrorBtn.textContent = "＋反転";
-            addMirrorBtn.addEventListener("click", () => {
-              appendItemToSelectedOrder(card.id, true);
-            });
+            addMirrorBtn.addEventListener("click", () => appendItemToSelectedOrder(card.id, true));
             right.appendChild(addMirrorBtn);
           }
 
@@ -1838,11 +2078,11 @@
           const playBtn = document.createElement("button");
           playBtn.type = "button";
           playBtn.className = "play-one-btn";
-          playBtn.textContent = isPlay ? "🎬" : "▶";
+          playBtn.textContent = "🔍 見る";
           playBtn.addEventListener("click", () => {
             playQueue = [];
             queuePos = -1;
-            playVideoByCardId(card.id, false, false);
+            openTheaterByCardId(card.id, false, false);
           });
           right.appendChild(playBtn);
 
@@ -1876,9 +2116,8 @@
           cardListContainer.appendChild(row);
         });
       } else {
-        // 「選択中・順番」タブ：1件ずつ「通常 / ⇄反転」の切り替えと順番変更が可能
         if (selectedQueueItems.length === 0) {
-          cardListContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.78rem; padding:14px 8px; line-height:1.5;">動画再生中に「＋ 通常版を追加」や「＋ 反転版を追加」を押すとここに並びます。</div>`;
+          cardListContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:0.76rem; padding:14px 8px; line-height:1.5;">「＋ 連続に追加」や「🔍 詳しく見る」から通常版・反転版を追加するとここに並びます。</div>`;
           return;
         }
 
@@ -1888,10 +2127,9 @@
 
           const canMirror = hasMirrorVideo(card);
           const isItemMirror = Boolean(item.mirror && canMirror);
-          const isPlay = currentPlayingId === card.id && queuePos === orderIndex;
 
           const row = document.createElement("div");
-          row.className = "video-card-item is-selected" + (isPlay ? " is-playing" : "");
+          row.className = "video-card-item is-selected";
 
           const left = document.createElement("div");
           left.className = "card-left-info";
@@ -1901,21 +2139,19 @@
             : `<div class="card-thumb">#${(card.targetIndex ?? 0) + 1}</div>`;
 
           const modeDesc = isItemMirror ? "【左右反転動画】" : "【そのままの動画】";
-          const badgeText = `${modeDesc} ${card.type === "custom" ? "自由カード" : `AR #${card.targetIndex + 1}`}`;
 
           left.innerHTML = `
             <div class="order-badge">${orderIndex + 1}</div>
             ${thumbHtml}
             <div style="overflow:hidden;">
               <div class="card-title-text">${escapeHtml(card.title)}</div>
-              <div class="card-meta-text">${escapeHtml(badgeText)}</div>
+              <div class="card-meta-text">${escapeHtml(modeDesc)}</div>
             </div>
           `;
 
           const right = document.createElement("div");
           right.className = "card-right-btns";
 
-          // 反転動画がある場合は「通常 / ⇄反転」をワンタップ切替
           if (canMirror) {
             const modeBtn = document.createElement("button");
             modeBtn.type = "button";
@@ -1928,7 +2164,6 @@
             right.appendChild(modeBtn);
           }
 
-          // 同じカードの反転版（または通常版）をすぐ後ろに複製追加するボタン
           const dupBtn = document.createElement("button");
           dupBtn.type = "button";
           dupBtn.className = canMirror && !isItemMirror ? "add-mirror-queue-btn" : "add-queue-btn";
@@ -1982,16 +2217,23 @@
 
     panelToggleHeader.addEventListener("click", () => {
       const collapsed = bottomPanel.classList.toggle("collapsed");
-      panelToggleHint.textContent = collapsed ? "▲ 開く" : "▼ 折りたたむ";
+      panelToggleHint.textContent = collapsed ? "▲ 開く" : "▼ 閉じる";
+      if (!collapsed) {
+        arDetectedActionCard.classList.remove("visible");
+      } else {
+        updateArActionCardUI();
+      }
     });
 
-    // スタートボタン
+    // スタートボタン（iOS/Androidで動画再生権限を事前アンロック）
     startArBtn.addEventListener("click", () => {
-      mainVideoPlayer.muted = true;
-      mainVideoPlayer.play().then(() => {
-        mainVideoPlayer.pause();
-        mainVideoPlayer.muted = false;
-      }).catch(() => {});
+      [arOverlayVideo, theaterVideoPlayer, customArFloatingVideo].forEach(v => {
+        v.muted = true;
+        v.play().then(() => {
+          v.pause();
+          v.muted = false;
+        }).catch(() => {});
+      });
 
       startOverlay.style.display = "none";
       startCustomCardScanner();
